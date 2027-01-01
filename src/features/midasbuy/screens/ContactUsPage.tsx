@@ -20,13 +20,14 @@ const ContactUsPage = ({ onLogout }: ContactUsPageProps) => {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [trap, setTrap] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
     try {
-      const { error: dbError } = await supabase.functions.invoke('send-contact-email', { body: { name: name.trim(), email: email.trim(), subject: subject.trim(), message: message.trim() } });
+      const { error: dbError } = await supabase.functions.invoke('send-contact-email', { body: { name: name.trim(), email: email.trim(), subject: subject.trim(), message: message.trim(), trap } });
       if (dbError) throw dbError;
 
       toast({
@@ -96,6 +97,7 @@ const ContactUsPage = ({ onLogout }: ContactUsPageProps) => {
               <h2 className="text-xl font-bold mb-6 border-b border-gray-700 pb-3">Send Us a Message</h2>
 
               <form onSubmit={handleSubmit} className="space-y-4">
+                <input name="website" aria-label="Leave this field empty" value={trap} onChange={e => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" style={{ position: 'absolute', left: '-10000px' }} />
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1">
                     Your Name

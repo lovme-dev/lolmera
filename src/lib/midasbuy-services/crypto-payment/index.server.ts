@@ -225,7 +225,7 @@ export const sourceHandler = registerHandler(async (req) => {
       }
 
       const publicId = orderId18();
-      const fnUrl = `${env("SUPABASE_URL")}/functions/v1/crypto-payment`;
+      const fnUrl = "https://project--871728ee-6845-4fcd-a59c-01c5229e1134.lovable.app/api/public/functions/crypto-payment";
       const p = await gw("/payment", { method: "POST", body: JSON.stringify({
         price_amount: usd, price_currency: "usd", pay_currency: code, order_id: publicId,
         order_description: String(body.productName || "PUBG Mobile UC").slice(0, 100),

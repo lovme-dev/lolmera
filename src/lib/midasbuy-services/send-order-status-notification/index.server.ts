@@ -9,7 +9,7 @@ const corsHeaders = {
 };
 
 // ============ Crypto helpers ============
-function base64UrlToUint8Array<ArrayBuffer>(input: string): Uint8Array<ArrayBuffer> {
+function base64UrlToUint8Array(input: string): Uint8Array<ArrayBuffer> {
   const base64 = input.replace(/-/g, '+').replace(/_/g, '/');
   const pad = (4 - (base64.length % 4)) % 4;
   const padded = base64 + '='.repeat(pad);
@@ -39,7 +39,7 @@ async function generateVapidJWT(endpoint: string, vapidPrivateKey: string, vapid
   const unsignedToken = `${headerB64}.${payloadB64}`;
 
   // Parse public key to get x and y coordinates
-  const publicKeyBytes = base64UrlToUint8Array<ArrayBuffer>(vapidPublicKey);
+  const publicKeyBytes = base64UrlToUint8Array(vapidPublicKey);
   
   // Import key using JWK format (more compatible)
   const key = await crypto.subtle.importKey(
@@ -229,8 +229,8 @@ export const sourceHandler = registerHandler(async (req) => {
 
     for (const sub of subscriptions) {
       try {
-        const p256dhBytes = base64UrlToUint8Array<ArrayBuffer>(sub.p256dh);
-        const authBytes = base64UrlToUint8Array<ArrayBuffer>(sub.auth);
+        const p256dhBytes = base64UrlToUint8Array(sub.p256dh);
+        const authBytes = base64UrlToUint8Array(sub.auth);
         const { encrypted } = await encryptPayload(payload, p256dhBytes, authBytes);
 
         const jwt = await generateVapidJWT(sub.endpoint, vapidPrivateKey, vapidPublicKey);

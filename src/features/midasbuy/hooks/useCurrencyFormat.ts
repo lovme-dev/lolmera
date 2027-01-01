@@ -150,7 +150,7 @@ export const useCurrencyFormat = (overrideCountry?: { code?: string; currency?: 
       localStorage.setItem('selectedCountry', JSON.stringify(countryData));
       return;
     }
-  }, [urlCountryCode, overrideCountry]);
+  }, [urlCountryCode, overrideCountry?.currency]);
 
   // Listen for manual country/currency changes
   useEffect(() => {
@@ -190,7 +190,7 @@ export const useCurrencyFormat = (overrideCountry?: { code?: string; currency?: 
       window.removeEventListener('countryChanged', handleCountryChanged);
       window.removeEventListener('currencyChange', handleCurrencyChange);
     };
-  }, [urlCountryCode, overrideCountry]);
+  }, [urlCountryCode, overrideCountry?.currency]);
 
   // Helper functions bound to current currency
   const formatPrice = (pkrPrice: number): string => {

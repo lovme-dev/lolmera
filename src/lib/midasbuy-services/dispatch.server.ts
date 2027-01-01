@@ -104,9 +104,14 @@ export async function dispatchSourceService(name: string, request: Request): Pro
    const contact = z.object({name:z.string().trim().min(1).max(100),email:z.string().trim().email().max(255),subject:z.string().trim().min(1).max(200),message:z.string().trim().min(1).max(2000)}).safeParse(body);
    if (!contact.success) return json({ error:'Please complete all message fields' },400);
    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-   const { error } = await supabaseAdmin.from('customer_inquiries').insert({ ...contact.data, user_id: auth.user?.id ?? null });
+   const id=crypto.randomUUID();
+   const { error } = await supabaseAdmin.from('customer_inquiries').insert({ id, ...contact.data, user_id: auth.user?.id ?? null });
    if (error) return json({ error:'Message could not be saved' },503);
-   return json({ success:true, saved:true, emailSent:false });
+   if (!body['trap']) {
+    const { notifyOwner } = await import('@lovable.dev/email-js');
+    await notifyOwner({ subject:'New Midasbuy contact message', text:`Name: ${contact.data.name}\nEmail: ${contact.data.email}\nSubject: ${contact.data.subject}\n\n${contact.data.message}`, replyTo:contact.data.email },{ apiKey:env('LOVABLE_API_KEY'), idempotencyKey:`contact-${id}` });
+   }
+   return json({ success:true, saved:true, id });
   }
   if (paymentCreates.has(name)) {
    if (!auth.user) return json({ error:'Please sign in before creating a payment' },401);
@@ -125,7 +130,7 @@ export async function dispatchSourceService(name: string, request: Request): Pro
    const prefix=method==='easypaisa'||method==='jazzcash' ? 'EASYPAISA_XPAY_' : 'XPAY_';
    required.push(prefix+'ACCOUNT_ID',prefix+'API_SIGNATURE_SECRET',prefix+(name==='xpay-config' ? 'PUBLISHABLE_KEY' : 'SECRET_KEY'));
   }
-  if (name === 'crypto-payment') required.push('NOWPAYMENTS_API_KEY');
+  if (name === 'crypto-payment' && !request.headers.get('x-nowpayments-sig')) return json({ error:'Crypto checkout activation requires original gateway settings and verified order ownership.' },503);
   if (name === 'chat-support') return json({ error:'Mira AI needs its original provider configuration before activation.' },503);
   if (required.some(key => !env(key))) return json({ error:'This service needs its original account settings before it can be used.' },503);
   const load=services[name as keyof typeof services];

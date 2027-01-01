@@ -51,7 +51,6 @@ const PackageGrid = ({ packages, selectedCountry, linkQuery, variant = "uc" }: P
       "/__l5e/assets-v1/2a612cf9-5f82-42ad-a992-5fa80faf3b80/assist-value-ticket.png",
       "/__l5e/assets-v1/f4833b19-488b-4897-974a-f65e088473ec/discount-badge-bg.jpeg",
       "/__l5e/assets-v1/46863bf2-2e04-4aa4-a98f-88abba08044c/midasbuy-coin-icon.png",
-      "/lovable-uploads/f6597fcb-d2eb-4e92-9f21-fe5959fa5360.png",
       "/__l5e/assets-v1/a36efe58-15a4-4aa1-a4ad-31bac4778486/b032faed-8af8-43c2-90b8-b20597ef2781.png"
     ];
     preloadImages.forEach(src => {

@@ -17,7 +17,8 @@ export function useLocation() {
   return useMemo(() => ({ pathname: location.pathname, search: location.searchStr, hash: location.hash, state: location.state as Record<string, any>, key: location.state.__TSR_key ?? '' }), [location]);
 }
 export function useParams<T extends Record<string, string | undefined> = Record<string, string | undefined>>() {
-  const params = useRouterState({ select: state => state.matches.reduce((params, match) => ({ ...params, ...match.params }), {} as Record<string, string>) });
+  const matches = useRouterState({ select: state => state.matches });
+  const params = useMemo(() => matches.reduce((params, match) => ({ ...params, ...match.params }), {} as Record<string, string>), [matches]);
   return params as T;
 }
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { to: Destination; replace?: boolean; state?: unknown; children?: ReactNode };

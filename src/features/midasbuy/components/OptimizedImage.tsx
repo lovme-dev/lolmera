@@ -21,7 +21,7 @@ const OptimizedImage = ({
   quality = 80,
   displayWidth
 }: OptimizedImageProps) => {
-  const [imageSrc, setImageSrc] = useState<string>('');
+  const [imageSrc, setImageSrc] = useState<string>(src);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isError, setIsError] = useState(false);
 

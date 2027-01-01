@@ -8,6 +8,13 @@
       "when": 1798827539949,
       "tag": "0000_import_midasbuy_source_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798828157045,
+      "tag": "0001_protect_imported_orders_and_redeems",
+      "breakpoints": true
     }
   ]
 }

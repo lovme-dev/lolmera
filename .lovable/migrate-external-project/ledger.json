@@ -4,93 +4,93 @@
     {
       "capability": "code",
       "source": "github",
-      "outcome": "deliver_source_only",
-      "status": "in_progress",
-      "next_action": "Import and verify source capability in Lovable."
+      "outcome": "run_source_here",
+      "status": "verified",
+      "next_action": "Desktop/mobile source storefront and schema verified; reviewed access fixes applied."
     },
     {
       "capability": "schema",
       "source": "github",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Import and verify source capability in Lovable."
+      "status": "verified",
+      "next_action": "Desktop/mobile source storefront and schema verified; reviewed access fixes applied."
     },
     {
       "capability": "records",
       "source": "github",
       "outcome": "migrate",
       "status": "blocked",
-      "next_action": "Existing CSV/JSON record and user exports are not provided."
+      "next_action": "User supplies per-table CSV/JSON record and user exports; original passwords are not migrated."
     },
     {
       "capability": "auth identities",
       "source": "github",
       "outcome": "migrate",
       "status": "blocked",
-      "next_action": "Existing CSV/JSON record and user exports are not provided."
+      "next_action": "User supplies per-table CSV/JSON record and user exports; original passwords are not migrated."
     },
     {
       "capability": "authorization",
       "source": "github",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Import and verify source capability in Lovable."
+      "status": "verified",
+      "next_action": "Desktop/mobile source storefront and schema verified; reviewed access fixes applied."
     },
     {
       "capability": "uploaded file bytes",
       "source": "github",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Import and verify source capability in Lovable."
+      "status": "partial",
+      "next_action": "516 source files uploaded; source-linked Mira clips and wallet logos require original bytes."
     },
     {
       "capability": "external providers",
       "source": "github",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Import and verify source capability in Lovable."
+      "status": "blocked",
+      "next_action": "Source handlers retained and gated; original keys and verified provider cutover needed. Socket WhatsApp runtime unavailable locally."
     },
     {
       "capability": "public endpoints",
       "source": "github",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Import and verify source capability in Lovable."
+      "status": "blocked",
+      "next_action": "Source handlers retained and gated; original keys and verified provider cutover needed. Socket WhatsApp runtime unavailable locally."
     },
     {
       "capability": "callbacks and webhooks",
       "source": "github",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Import and verify source capability in Lovable."
+      "status": "blocked",
+      "next_action": "Source handlers retained and gated; original keys and verified provider cutover needed. Socket WhatsApp runtime unavailable locally."
     },
     {
       "capability": "schedules",
       "source": "github",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Import and verify source capability in Lovable."
+      "status": "blocked",
+      "next_action": "Source cleanup function retained; no automatic schedule activated pending timing/data cutover."
     },
     {
       "capability": "secrets",
       "source": "github",
       "outcome": "exclude from source copy",
-      "status": "pending",
-      "next_action": "Import and verify source capability in Lovable."
+      "status": "blocked",
+      "next_action": "Source handlers retained and gated; original keys and verified provider cutover needed. Socket WhatsApp runtime unavailable locally."
     },
     {
       "capability": "cutover",
       "source": "github",
       "outcome": "pending",
       "status": "pending",
-      "next_action": "Import and verify source capability in Lovable."
+      "next_action": "Preview verified; publish only after accepting missing data/provider capabilities."
     },
     {
       "capability": "verification",
       "source": "github",
-      "outcome": "archive_integrity",
-      "status": "pending",
-      "next_action": "Import and verify source capability in Lovable."
+      "outcome": "storefront_and_safe_services",
+      "status": "partial",
+      "next_action": "4 tests pass; desktop/mobile tabs, sign-in modal and contact write/email checked. Live accounts and payments pending."
     }
   ],
   "decision": "User authorizes required adaptations to run GitHub source here, retaining original design and content; no ZIP delivery."
