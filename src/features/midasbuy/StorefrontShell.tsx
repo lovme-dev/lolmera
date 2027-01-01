@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
+import { I18nextProvider } from 'react-i18next';
 import { AuthProvider, useAuth } from './hooks/useAuth';
 import { AuthModalProvider } from './contexts/AuthModalContext';
 import { NotificationProvider } from './hooks/useNotifications';
@@ -15,7 +16,7 @@ import { useLocation } from '@/lib/source-navigation';
 import { usePageTracking } from './hooks/usePageTracking';
 import { useAnalyticsTracking } from './hooks/useAnalyticsTracking';
 import { supabase } from '@/lib/source-cloud';
-import './i18n/config';
+import i18n from './i18n/config';
 
 const Chatbot = lazy(() => import('./components/AIChatbotWidget').then(m => ({ default: m.AIChatbotWidget })));
 function StorefrontEffects() {
@@ -36,8 +37,8 @@ function StorefrontEffects() {
   return <><InternationalRedirect />{showChatbot && <Suspense fallback={null}><Chatbot /></Suspense>}</>;
 }
 export default function StorefrontShell({ children }: { children: ReactNode }) {
-  return <AuthProvider><AuthModalProvider><NotificationProvider><LocalizationProvider>
+  return <I18nextProvider i18n={i18n}><AuthProvider><AuthModalProvider><NotificationProvider><LocalizationProvider>
     <InternetConnectionChecker /><GlobalPushPrompt /><StorefrontEffects />
     {children}<AuthModal /><CookieConsent /><Toaster />
-  </LocalizationProvider></NotificationProvider></AuthModalProvider></AuthProvider>;
+  </LocalizationProvider></NotificationProvider></AuthModalProvider></AuthProvider></I18nextProvider>;
 }
