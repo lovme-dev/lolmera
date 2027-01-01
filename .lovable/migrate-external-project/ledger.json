@@ -5,93 +5,93 @@
       "capability": "code",
       "source": "github",
       "outcome": "deliver_source_only",
-      "status": "verified",
-      "next_action": "Delivered 1143 unchanged source files as ZIP; .env excluded; not installed in preview."
+      "status": "in_progress",
+      "next_action": "Import and verify source capability in Lovable."
     },
     {
       "capability": "schema",
       "source": "github",
       "outcome": "migrate",
-      "status": "not_authorized",
-      "next_action": "Do not migrate or enable services; user declined required changes."
+      "status": "pending",
+      "next_action": "Import and verify source capability in Lovable."
     },
     {
       "capability": "records",
       "source": "github",
       "outcome": "migrate",
-      "status": "not_authorized",
-      "next_action": "Do not migrate or enable services; user declined required changes."
+      "status": "blocked",
+      "next_action": "Existing CSV/JSON record and user exports are not provided."
     },
     {
       "capability": "auth identities",
       "source": "github",
       "outcome": "migrate",
-      "status": "not_authorized",
-      "next_action": "Do not migrate or enable services; user declined required changes."
+      "status": "blocked",
+      "next_action": "Existing CSV/JSON record and user exports are not provided."
     },
     {
       "capability": "authorization",
       "source": "github",
       "outcome": "preserve",
-      "status": "not_authorized",
-      "next_action": "Do not migrate or enable services; user declined required changes."
+      "status": "pending",
+      "next_action": "Import and verify source capability in Lovable."
     },
     {
       "capability": "uploaded file bytes",
       "source": "github",
       "outcome": "preserve",
-      "status": "not_authorized",
-      "next_action": "Do not migrate or enable services; user declined required changes."
+      "status": "pending",
+      "next_action": "Import and verify source capability in Lovable."
     },
     {
       "capability": "external providers",
       "source": "github",
       "outcome": "preserve",
-      "status": "not_authorized",
-      "next_action": "Do not migrate or enable services; user declined required changes."
+      "status": "pending",
+      "next_action": "Import and verify source capability in Lovable."
     },
     {
       "capability": "public endpoints",
       "source": "github",
       "outcome": "preserve",
-      "status": "not_authorized",
-      "next_action": "Do not migrate or enable services; user declined required changes."
+      "status": "pending",
+      "next_action": "Import and verify source capability in Lovable."
     },
     {
       "capability": "callbacks and webhooks",
       "source": "github",
       "outcome": "preserve",
-      "status": "not_authorized",
-      "next_action": "Do not migrate or enable services; user declined required changes."
+      "status": "pending",
+      "next_action": "Import and verify source capability in Lovable."
     },
     {
       "capability": "schedules",
       "source": "github",
       "outcome": "preserve",
-      "status": "not_authorized",
-      "next_action": "Do not migrate or enable services; user declined required changes."
+      "status": "pending",
+      "next_action": "Import and verify source capability in Lovable."
     },
     {
       "capability": "secrets",
       "source": "github",
       "outcome": "exclude from source copy",
-      "status": "not_authorized",
-      "next_action": "Do not migrate or enable services; user declined required changes."
+      "status": "pending",
+      "next_action": "Import and verify source capability in Lovable."
     },
     {
       "capability": "cutover",
       "source": "github",
       "outcome": "pending",
-      "status": "not_authorized",
-      "next_action": "Do not migrate or enable services; user declined required changes."
+      "status": "pending",
+      "next_action": "Import and verify source capability in Lovable."
     },
     {
       "capability": "verification",
       "source": "github",
       "outcome": "archive_integrity",
-      "status": "verified",
-      "next_action": "ZIP integrity and byte-for-byte source comparison passed; runtime not tested."
+      "status": "pending",
+      "next_action": "Import and verify source capability in Lovable."
     }
   ],
-  "decision": "User declined all source/framework changes; deliver unchanged source archive only, excluding .env."
+  "decision": "User authorizes required adaptations to run GitHub source here, retaining original design and content; no ZIP delivery."
 }

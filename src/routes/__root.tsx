@@ -6,12 +6,15 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  ClientOnly,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+
+const StorefrontShell = lazy(() => import('@/features/midasbuy/StorefrontShell'));
 
 function NotFoundComponent() {
   return (
@@ -81,21 +84,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Midasbuy - PUBG Mobile UC Top Up" },
+      { name: "description", content: "Buy PUBG Mobile UC and gaming top-ups with Midasbuy." },
+      { name: "author", content: "Midasbuy" },
+      { property: "og:title", content: "Midasbuy - PUBG Mobile UC Top Up" },
+      { property: "og:description", content: "Buy PUBG Mobile UC and gaming top-ups with Midasbuy." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
@@ -124,7 +126,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <ClientOnly fallback={<div style={{ minHeight: '100vh', background: '#13182B' }} />}>
+        <Suspense fallback={null}><StorefrontShell><Outlet /></StorefrontShell></Suspense>
+      </ClientOnly>
     </QueryClientProvider>
   );
 }

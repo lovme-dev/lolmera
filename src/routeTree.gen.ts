@@ -10,33 +10,1183 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutMidasbuyRouteImport } from './routes/about-midasbuy'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BgmiRouteImport } from './routes/bgmi'
+import { Route as BlogsRouteImport } from './routes/blogs'
+import { Route as CarPurchaseRouteImport } from './routes/car-purchase'
+import { Route as CareersRouteImport } from './routes/careers'
+import { Route as ContactUsRouteImport } from './routes/contact-us'
+import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
+import { Route as CopyrightNoticeRouteImport } from './routes/copyright-notice'
+import { Route as CountriesRouteImport } from './routes/countries'
+import { Route as CouponsRouteImport } from './routes/coupons'
+import { Route as CustomerReviewsRouteImport } from './routes/customer-reviews'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as EventsRouteImport } from './routes/events'
+import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as FreeFireRouteImport } from './routes/free-fire'
+import { Route as GamingShopRouteImport } from './routes/gaming-shop'
+import { Route as HelpCenterRouteImport } from './routes/help-center'
+import { Route as HonorOfKingsRouteImport } from './routes/honor-of-kings'
+import { Route as IpDetectorRouteImport } from './routes/ip-detector'
+import { Route as MyFeedbacksRouteImport } from './routes/my-feedbacks'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as OrderCancelledRouteImport } from './routes/order-cancelled'
+import { Route as OrderCenterRouteImport } from './routes/order-center'
+import { Route as PartnersRouteImport } from './routes/partners'
+import { Route as PaymentCanceledRouteImport } from './routes/payment-canceled'
+import { Route as PaymentIssuesRouteImport } from './routes/payment-issues'
+import { Route as PlayerIdRouteImport } from './routes/player-id'
+import { Route as PressRouteImport } from './routes/press'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as PubgAccountsRouteImport } from './routes/pubg-accounts'
+import { Route as PubgMobileRouteImport } from './routes/pubg-mobile'
+import { Route as PurchaseHistoryRouteImport } from './routes/purchase-history'
+import { Route as RedeemRouteImport } from './routes/redeem'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RobloxRouteImport } from './routes/roblox'
+import { Route as SecurityRouteImport } from './routes/security'
+import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
+import { Route as ThankyouRouteImport } from './routes/thankyou'
+import { Route as TrackOrdersRouteImport } from './routes/track-orders'
+import { Route as ValorantRouteImport } from './routes/valorant'
+import { Route as LegacyPaymentSuccessRouteImport } from './routes/_legacy.payment-success'
+import { Route as AuthCallbackRouteImport } from './routes/auth_.callback'
+import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
+import { Route as CheckoutIdRouteImport } from './routes/checkout_.$id'
+import { Route as MidasbuyCountryCodeRouteImport } from './routes/midasbuy_.$countryCode'
+import { Route as PayCardRouteImport } from './routes/pay_.card'
+import { Route as PayEasypaisaRouteImport } from './routes/pay_.easypaisa'
+import { Route as PayJazzcashRouteImport } from './routes/pay_.jazzcash'
+import { Route as PaymentFailedRouteImport } from './routes/payment_.failed'
+import { Route as PaymentPayproReturnRouteImport } from './routes/payment_.paypro-return'
+import { Route as PaymentSuccessRouteImport } from './routes/payment_.success'
+import { Route as PurchaseIdRouteImport } from './routes/purchase_.$id'
+import { Route as ShopVideosRouteImport } from './routes/shop_.videos'
+import { Route as BlogCountryCodeSlugRouteImport } from './routes/blog_.$countryCode_.$slug'
+import { Route as CheckoutFreeFireIdRouteImport } from './routes/checkout_.free-fire_.$id'
+import { Route as HonorOfKingsPurchaseIdRouteImport } from './routes/honor-of-kings_.purchase_.$id'
+import { Route as MidasbuyBuyFreefireRouteImport } from './routes/midasbuy_.buy_.freefire'
+import { Route as MidasbuyBuyPubgmRouteImport } from './routes/midasbuy_.buy_.pubgm'
+import { Route as PubgAccountsCheckoutIdRouteImport } from './routes/pubg-accounts_.checkout_.$id'
+import { Route as PurchaseFreeFireIdRouteImport } from './routes/purchase_.free-fire_.$id'
+import { Route as RobloxCheckoutIdRouteImport } from './routes/roblox_.checkout_.$id'
+import { Route as RobloxPurchaseIdRouteImport } from './routes/roblox_.purchase_.$id'
+import { Route as ValorantCheckoutIdRouteImport } from './routes/valorant_.checkout_.$id'
+import { Route as ValorantPurchaseIdRouteImport } from './routes/valorant_.purchase_.$id'
+import { Route as ApiAuthCallbackGoogleRouteImport } from './routes/api_.auth_.callback_.google'
+import { Route as MidasbuyCountryCodeBuyBgmiRouteImport } from './routes/midasbuy_.$countryCode_.buy_.bgmi'
+import { Route as MidasbuyCountryCodeBuyCarRouteImport } from './routes/midasbuy_.$countryCode_.buy_.car'
+import { Route as MidasbuyCountryCodeBuyFreefireRouteImport } from './routes/midasbuy_.$countryCode_.buy_.freefire'
+import { Route as MidasbuyCountryCodeBuyHonorofkingsRouteImport } from './routes/midasbuy_.$countryCode_.buy_.honorofkings'
+import { Route as MidasbuyCountryCodeBuyPubgmRouteImport } from './routes/midasbuy_.$countryCode_.buy_.pubgm'
+import { Route as MidasbuyCountryCodeBuyRobloxRouteImport } from './routes/midasbuy_.$countryCode_.buy_.roblox'
+import { Route as MidasbuyCountryCodeBuyValorantRouteImport } from './routes/midasbuy_.$countryCode_.buy_.valorant'
+import { Route as MidasbuyCountryCodeGameArenabreakoutRouteImport } from './routes/midasbuy_.$countryCode_.game_.arenabreakout'
+import { Route as MidasbuyCountryCodeGameDeltaforceRouteImport } from './routes/midasbuy_.$countryCode_.game_.deltaforce'
+import { Route as MidasbuyCountryCodeGameDragonheirRouteImport } from './routes/midasbuy_.$countryCode_.game_.dragonheir'
+import { Route as MidasbuyCountryCodeGameHonorofkingsRouteImport } from './routes/midasbuy_.$countryCode_.game_.honorofkings'
+import { Route as MidasbuyCountryCodeGameLudoRouteImport } from './routes/midasbuy_.$countryCode_.game_.ludo'
+import { Route as MidasbuyCountryCodeGameNbaRouteImport } from './routes/midasbuy_.$countryCode_.game_.nba'
+import { Route as MidasbuyCountryCodeGameUndawnRouteImport } from './routes/midasbuy_.$countryCode_.game_.undawn'
+import { Route as MidasbuyBuyPubgmSectionRouteImport } from './routes/midasbuy_.buy_.pubgm_.$section'
+import { Route as MidasbuyCountryCodeBuyPubgmSectionRouteImport } from './routes/midasbuy_.$countryCode_.buy_.pubgm_.$section'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutMidasbuyRoute = AboutMidasbuyRouteImport.update({
+  id: '/about-midasbuy',
+  path: '/about-midasbuy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BgmiRoute = BgmiRouteImport.update({
+  id: '/bgmi',
+  path: '/bgmi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogsRoute = BlogsRouteImport.update({
+  id: '/blogs',
+  path: '/blogs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarPurchaseRoute = CarPurchaseRouteImport.update({
+  id: '/car-purchase',
+  path: '/car-purchase',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareersRoute = CareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactUsRoute = ContactUsRouteImport.update({
+  id: '/contact-us',
+  path: '/contact-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiePolicyRoute = CookiePolicyRouteImport.update({
+  id: '/cookie-policy',
+  path: '/cookie-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CopyrightNoticeRoute = CopyrightNoticeRouteImport.update({
+  id: '/copyright-notice',
+  path: '/copyright-notice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CountriesRoute = CountriesRouteImport.update({
+  id: '/countries',
+  path: '/countries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CouponsRoute = CouponsRouteImport.update({
+  id: '/coupons',
+  path: '/coupons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerReviewsRoute = CustomerReviewsRouteImport.update({
+  id: '/customer-reviews',
+  path: '/customer-reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeFireRoute = FreeFireRouteImport.update({
+  id: '/free-fire',
+  path: '/free-fire',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamingShopRoute = GamingShopRouteImport.update({
+  id: '/gaming-shop',
+  path: '/gaming-shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpCenterRoute = HelpCenterRouteImport.update({
+  id: '/help-center',
+  path: '/help-center',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HonorOfKingsRoute = HonorOfKingsRouteImport.update({
+  id: '/honor-of-kings',
+  path: '/honor-of-kings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IpDetectorRoute = IpDetectorRouteImport.update({
+  id: '/ip-detector',
+  path: '/ip-detector',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyFeedbacksRoute = MyFeedbacksRouteImport.update({
+  id: '/my-feedbacks',
+  path: '/my-feedbacks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderCancelledRoute = OrderCancelledRouteImport.update({
+  id: '/order-cancelled',
+  path: '/order-cancelled',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderCenterRoute = OrderCenterRouteImport.update({
+  id: '/order-center',
+  path: '/order-center',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentCanceledRoute = PaymentCanceledRouteImport.update({
+  id: '/payment-canceled',
+  path: '/payment-canceled',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentIssuesRoute = PaymentIssuesRouteImport.update({
+  id: '/payment-issues',
+  path: '/payment-issues',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayerIdRoute = PlayerIdRouteImport.update({
+  id: '/player-id',
+  path: '/player-id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PressRoute = PressRouteImport.update({
+  id: '/press',
+  path: '/press',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PubgAccountsRoute = PubgAccountsRouteImport.update({
+  id: '/pubg-accounts',
+  path: '/pubg-accounts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PubgMobileRoute = PubgMobileRouteImport.update({
+  id: '/pubg-mobile',
+  path: '/pubg-mobile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PurchaseHistoryRoute = PurchaseHistoryRouteImport.update({
+  id: '/purchase-history',
+  path: '/purchase-history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RedeemRoute = RedeemRouteImport.update({
+  id: '/redeem',
+  path: '/redeem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobloxRoute = RobloxRouteImport.update({
+  id: '/roblox',
+  path: '/roblox',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
+  id: '/terms-of-service',
+  path: '/terms-of-service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThankYouRoute = ThankYouRouteImport.update({
+  id: '/thank-you',
+  path: '/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThankyouRoute = ThankyouRouteImport.update({
+  id: '/thankyou',
+  path: '/thankyou',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrackOrdersRoute = TrackOrdersRouteImport.update({
+  id: '/track-orders',
+  path: '/track-orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ValorantRoute = ValorantRouteImport.update({
+  id: '/valorant',
+  path: '/valorant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegacyPaymentSuccessRoute = LegacyPaymentSuccessRouteImport.update({
+  id: '/_legacy/payment-success',
+  path: '/payment-success',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth_/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog_/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutIdRoute = CheckoutIdRouteImport.update({
+  id: '/checkout_/$id',
+  path: '/checkout/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MidasbuyCountryCodeRoute = MidasbuyCountryCodeRouteImport.update({
+  id: '/midasbuy_/$countryCode',
+  path: '/midasbuy/$countryCode',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PayCardRoute = PayCardRouteImport.update({
+  id: '/pay_/card',
+  path: '/pay/card',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PayEasypaisaRoute = PayEasypaisaRouteImport.update({
+  id: '/pay_/easypaisa',
+  path: '/pay/easypaisa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PayJazzcashRoute = PayJazzcashRouteImport.update({
+  id: '/pay_/jazzcash',
+  path: '/pay/jazzcash',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentFailedRoute = PaymentFailedRouteImport.update({
+  id: '/payment_/failed',
+  path: '/payment/failed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentPayproReturnRoute = PaymentPayproReturnRouteImport.update({
+  id: '/payment_/paypro-return',
+  path: '/payment/paypro-return',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentSuccessRoute = PaymentSuccessRouteImport.update({
+  id: '/payment_/success',
+  path: '/payment/success',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PurchaseIdRoute = PurchaseIdRouteImport.update({
+  id: '/purchase_/$id',
+  path: '/purchase/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopVideosRoute = ShopVideosRouteImport.update({
+  id: '/shop_/videos',
+  path: '/shop/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogCountryCodeSlugRoute = BlogCountryCodeSlugRouteImport.update({
+  id: '/blog_/$countryCode_/$slug',
+  path: '/blog/$countryCode/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutFreeFireIdRoute = CheckoutFreeFireIdRouteImport.update({
+  id: '/checkout_/free-fire_/$id',
+  path: '/checkout/free-fire/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HonorOfKingsPurchaseIdRoute = HonorOfKingsPurchaseIdRouteImport.update({
+  id: '/honor-of-kings_/purchase_/$id',
+  path: '/honor-of-kings/purchase/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MidasbuyBuyFreefireRoute = MidasbuyBuyFreefireRouteImport.update({
+  id: '/midasbuy_/buy_/freefire',
+  path: '/midasbuy/buy/freefire',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MidasbuyBuyPubgmRoute = MidasbuyBuyPubgmRouteImport.update({
+  id: '/midasbuy_/buy_/pubgm',
+  path: '/midasbuy/buy/pubgm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PubgAccountsCheckoutIdRoute = PubgAccountsCheckoutIdRouteImport.update({
+  id: '/pubg-accounts_/checkout_/$id',
+  path: '/pubg-accounts/checkout/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PurchaseFreeFireIdRoute = PurchaseFreeFireIdRouteImport.update({
+  id: '/purchase_/free-fire_/$id',
+  path: '/purchase/free-fire/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobloxCheckoutIdRoute = RobloxCheckoutIdRouteImport.update({
+  id: '/roblox_/checkout_/$id',
+  path: '/roblox/checkout/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobloxPurchaseIdRoute = RobloxPurchaseIdRouteImport.update({
+  id: '/roblox_/purchase_/$id',
+  path: '/roblox/purchase/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ValorantCheckoutIdRoute = ValorantCheckoutIdRouteImport.update({
+  id: '/valorant_/checkout_/$id',
+  path: '/valorant/checkout/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ValorantPurchaseIdRoute = ValorantPurchaseIdRouteImport.update({
+  id: '/valorant_/purchase_/$id',
+  path: '/valorant/purchase/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthCallbackGoogleRoute = ApiAuthCallbackGoogleRouteImport.update({
+  id: '/api_/auth_/callback_/google',
+  path: '/api/auth/callback/google',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MidasbuyCountryCodeBuyBgmiRoute =
+  MidasbuyCountryCodeBuyBgmiRouteImport.update({
+    id: '/midasbuy_/$countryCode_/buy_/bgmi',
+    path: '/midasbuy/$countryCode/buy/bgmi',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyCountryCodeBuyCarRoute =
+  MidasbuyCountryCodeBuyCarRouteImport.update({
+    id: '/midasbuy_/$countryCode_/buy_/car',
+    path: '/midasbuy/$countryCode/buy/car',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyCountryCodeBuyFreefireRoute =
+  MidasbuyCountryCodeBuyFreefireRouteImport.update({
+    id: '/midasbuy_/$countryCode_/buy_/freefire',
+    path: '/midasbuy/$countryCode/buy/freefire',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyCountryCodeBuyHonorofkingsRoute =
+  MidasbuyCountryCodeBuyHonorofkingsRouteImport.update({
+    id: '/midasbuy_/$countryCode_/buy_/honorofkings',
+    path: '/midasbuy/$countryCode/buy/honorofkings',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyCountryCodeBuyPubgmRoute =
+  MidasbuyCountryCodeBuyPubgmRouteImport.update({
+    id: '/midasbuy_/$countryCode_/buy_/pubgm',
+    path: '/midasbuy/$countryCode/buy/pubgm',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyCountryCodeBuyRobloxRoute =
+  MidasbuyCountryCodeBuyRobloxRouteImport.update({
+    id: '/midasbuy_/$countryCode_/buy_/roblox',
+    path: '/midasbuy/$countryCode/buy/roblox',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyCountryCodeBuyValorantRoute =
+  MidasbuyCountryCodeBuyValorantRouteImport.update({
+    id: '/midasbuy_/$countryCode_/buy_/valorant',
+    path: '/midasbuy/$countryCode/buy/valorant',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyCountryCodeGameArenabreakoutRoute =
+  MidasbuyCountryCodeGameArenabreakoutRouteImport.update({
+    id: '/midasbuy_/$countryCode_/game_/arenabreakout',
+    path: '/midasbuy/$countryCode/game/arenabreakout',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyCountryCodeGameDeltaforceRoute =
+  MidasbuyCountryCodeGameDeltaforceRouteImport.update({
+    id: '/midasbuy_/$countryCode_/game_/deltaforce',
+    path: '/midasbuy/$countryCode/game/deltaforce',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyCountryCodeGameDragonheirRoute =
+  MidasbuyCountryCodeGameDragonheirRouteImport.update({
+    id: '/midasbuy_/$countryCode_/game_/dragonheir',
+    path: '/midasbuy/$countryCode/game/dragonheir',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyCountryCodeGameHonorofkingsRoute =
+  MidasbuyCountryCodeGameHonorofkingsRouteImport.update({
+    id: '/midasbuy_/$countryCode_/game_/honorofkings',
+    path: '/midasbuy/$countryCode/game/honorofkings',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyCountryCodeGameLudoRoute =
+  MidasbuyCountryCodeGameLudoRouteImport.update({
+    id: '/midasbuy_/$countryCode_/game_/ludo',
+    path: '/midasbuy/$countryCode/game/ludo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyCountryCodeGameNbaRoute =
+  MidasbuyCountryCodeGameNbaRouteImport.update({
+    id: '/midasbuy_/$countryCode_/game_/nba',
+    path: '/midasbuy/$countryCode/game/nba',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyCountryCodeGameUndawnRoute =
+  MidasbuyCountryCodeGameUndawnRouteImport.update({
+    id: '/midasbuy_/$countryCode_/game_/undawn',
+    path: '/midasbuy/$countryCode/game/undawn',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidasbuyBuyPubgmSectionRoute = MidasbuyBuyPubgmSectionRouteImport.update({
+  id: '/midasbuy_/buy_/pubgm_/$section',
+  path: '/midasbuy/buy/pubgm/$section',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MidasbuyCountryCodeBuyPubgmSectionRoute =
+  MidasbuyCountryCodeBuyPubgmSectionRouteImport.update({
+    id: '/midasbuy_/$countryCode_/buy_/pubgm_/$section',
+    path: '/midasbuy/$countryCode/buy/pubgm/$section',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about-midasbuy': typeof AboutMidasbuyRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRoute
+  '/bgmi': typeof BgmiRoute
+  '/blogs': typeof BlogsRoute
+  '/car-purchase': typeof CarPurchaseRoute
+  '/careers': typeof CareersRoute
+  '/contact-us': typeof ContactUsRoute
+  '/cookie-policy': typeof CookiePolicyRoute
+  '/copyright-notice': typeof CopyrightNoticeRoute
+  '/countries': typeof CountriesRoute
+  '/coupons': typeof CouponsRoute
+  '/customer-reviews': typeof CustomerReviewsRoute
+  '/dashboard': typeof DashboardRoute
+  '/events': typeof EventsRoute
+  '/faqs': typeof FaqsRoute
+  '/free-fire': typeof FreeFireRoute
+  '/gaming-shop': typeof GamingShopRoute
+  '/help-center': typeof HelpCenterRoute
+  '/honor-of-kings': typeof HonorOfKingsRoute
+  '/ip-detector': typeof IpDetectorRoute
+  '/my-feedbacks': typeof MyFeedbacksRoute
+  '/notifications': typeof NotificationsRoute
+  '/order-cancelled': typeof OrderCancelledRoute
+  '/order-center': typeof OrderCenterRoute
+  '/partners': typeof PartnersRoute
+  '/payment-canceled': typeof PaymentCanceledRoute
+  '/payment-issues': typeof PaymentIssuesRoute
+  '/player-id': typeof PlayerIdRoute
+  '/press': typeof PressRoute
+  '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/profile': typeof ProfileRoute
+  '/pubg-accounts': typeof PubgAccountsRoute
+  '/pubg-mobile': typeof PubgMobileRoute
+  '/purchase-history': typeof PurchaseHistoryRoute
+  '/redeem': typeof RedeemRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/roblox': typeof RobloxRoute
+  '/security': typeof SecurityRoute
+  '/terms-of-service': typeof TermsOfServiceRoute
+  '/thank-you': typeof ThankYouRoute
+  '/thankyou': typeof ThankyouRoute
+  '/track-orders': typeof TrackOrdersRoute
+  '/valorant': typeof ValorantRoute
+  '/payment-success': typeof LegacyPaymentSuccessRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/checkout/$id': typeof CheckoutIdRoute
+  '/midasbuy/$countryCode': typeof MidasbuyCountryCodeRoute
+  '/pay/card': typeof PayCardRoute
+  '/pay/easypaisa': typeof PayEasypaisaRoute
+  '/pay/jazzcash': typeof PayJazzcashRoute
+  '/payment/failed': typeof PaymentFailedRoute
+  '/payment/paypro-return': typeof PaymentPayproReturnRoute
+  '/payment/success': typeof PaymentSuccessRoute
+  '/purchase/$id': typeof PurchaseIdRoute
+  '/shop/videos': typeof ShopVideosRoute
+  '/blog/$countryCode/$slug': typeof BlogCountryCodeSlugRoute
+  '/checkout/free-fire/$id': typeof CheckoutFreeFireIdRoute
+  '/honor-of-kings/purchase/$id': typeof HonorOfKingsPurchaseIdRoute
+  '/midasbuy/buy/freefire': typeof MidasbuyBuyFreefireRoute
+  '/midasbuy/buy/pubgm': typeof MidasbuyBuyPubgmRoute
+  '/pubg-accounts/checkout/$id': typeof PubgAccountsCheckoutIdRoute
+  '/purchase/free-fire/$id': typeof PurchaseFreeFireIdRoute
+  '/roblox/checkout/$id': typeof RobloxCheckoutIdRoute
+  '/roblox/purchase/$id': typeof RobloxPurchaseIdRoute
+  '/valorant/checkout/$id': typeof ValorantCheckoutIdRoute
+  '/valorant/purchase/$id': typeof ValorantPurchaseIdRoute
+  '/api/auth/callback/google': typeof ApiAuthCallbackGoogleRoute
+  '/midasbuy/$countryCode/buy/bgmi': typeof MidasbuyCountryCodeBuyBgmiRoute
+  '/midasbuy/$countryCode/buy/car': typeof MidasbuyCountryCodeBuyCarRoute
+  '/midasbuy/$countryCode/buy/freefire': typeof MidasbuyCountryCodeBuyFreefireRoute
+  '/midasbuy/$countryCode/buy/honorofkings': typeof MidasbuyCountryCodeBuyHonorofkingsRoute
+  '/midasbuy/$countryCode/buy/pubgm': typeof MidasbuyCountryCodeBuyPubgmRoute
+  '/midasbuy/$countryCode/buy/roblox': typeof MidasbuyCountryCodeBuyRobloxRoute
+  '/midasbuy/$countryCode/buy/valorant': typeof MidasbuyCountryCodeBuyValorantRoute
+  '/midasbuy/$countryCode/game/arenabreakout': typeof MidasbuyCountryCodeGameArenabreakoutRoute
+  '/midasbuy/$countryCode/game/deltaforce': typeof MidasbuyCountryCodeGameDeltaforceRoute
+  '/midasbuy/$countryCode/game/dragonheir': typeof MidasbuyCountryCodeGameDragonheirRoute
+  '/midasbuy/$countryCode/game/honorofkings': typeof MidasbuyCountryCodeGameHonorofkingsRoute
+  '/midasbuy/$countryCode/game/ludo': typeof MidasbuyCountryCodeGameLudoRoute
+  '/midasbuy/$countryCode/game/nba': typeof MidasbuyCountryCodeGameNbaRoute
+  '/midasbuy/$countryCode/game/undawn': typeof MidasbuyCountryCodeGameUndawnRoute
+  '/midasbuy/buy/pubgm/$section': typeof MidasbuyBuyPubgmSectionRoute
+  '/midasbuy/$countryCode/buy/pubgm/$section': typeof MidasbuyCountryCodeBuyPubgmSectionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about-midasbuy': typeof AboutMidasbuyRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRoute
+  '/bgmi': typeof BgmiRoute
+  '/blogs': typeof BlogsRoute
+  '/car-purchase': typeof CarPurchaseRoute
+  '/careers': typeof CareersRoute
+  '/contact-us': typeof ContactUsRoute
+  '/cookie-policy': typeof CookiePolicyRoute
+  '/copyright-notice': typeof CopyrightNoticeRoute
+  '/countries': typeof CountriesRoute
+  '/coupons': typeof CouponsRoute
+  '/customer-reviews': typeof CustomerReviewsRoute
+  '/dashboard': typeof DashboardRoute
+  '/events': typeof EventsRoute
+  '/faqs': typeof FaqsRoute
+  '/free-fire': typeof FreeFireRoute
+  '/gaming-shop': typeof GamingShopRoute
+  '/help-center': typeof HelpCenterRoute
+  '/honor-of-kings': typeof HonorOfKingsRoute
+  '/ip-detector': typeof IpDetectorRoute
+  '/my-feedbacks': typeof MyFeedbacksRoute
+  '/notifications': typeof NotificationsRoute
+  '/order-cancelled': typeof OrderCancelledRoute
+  '/order-center': typeof OrderCenterRoute
+  '/partners': typeof PartnersRoute
+  '/payment-canceled': typeof PaymentCanceledRoute
+  '/payment-issues': typeof PaymentIssuesRoute
+  '/player-id': typeof PlayerIdRoute
+  '/press': typeof PressRoute
+  '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/profile': typeof ProfileRoute
+  '/pubg-accounts': typeof PubgAccountsRoute
+  '/pubg-mobile': typeof PubgMobileRoute
+  '/purchase-history': typeof PurchaseHistoryRoute
+  '/redeem': typeof RedeemRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/roblox': typeof RobloxRoute
+  '/security': typeof SecurityRoute
+  '/terms-of-service': typeof TermsOfServiceRoute
+  '/thank-you': typeof ThankYouRoute
+  '/thankyou': typeof ThankyouRoute
+  '/track-orders': typeof TrackOrdersRoute
+  '/valorant': typeof ValorantRoute
+  '/payment-success': typeof LegacyPaymentSuccessRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/checkout/$id': typeof CheckoutIdRoute
+  '/midasbuy/$countryCode': typeof MidasbuyCountryCodeRoute
+  '/pay/card': typeof PayCardRoute
+  '/pay/easypaisa': typeof PayEasypaisaRoute
+  '/pay/jazzcash': typeof PayJazzcashRoute
+  '/payment/failed': typeof PaymentFailedRoute
+  '/payment/paypro-return': typeof PaymentPayproReturnRoute
+  '/payment/success': typeof PaymentSuccessRoute
+  '/purchase/$id': typeof PurchaseIdRoute
+  '/shop/videos': typeof ShopVideosRoute
+  '/blog/$countryCode/$slug': typeof BlogCountryCodeSlugRoute
+  '/checkout/free-fire/$id': typeof CheckoutFreeFireIdRoute
+  '/honor-of-kings/purchase/$id': typeof HonorOfKingsPurchaseIdRoute
+  '/midasbuy/buy/freefire': typeof MidasbuyBuyFreefireRoute
+  '/midasbuy/buy/pubgm': typeof MidasbuyBuyPubgmRoute
+  '/pubg-accounts/checkout/$id': typeof PubgAccountsCheckoutIdRoute
+  '/purchase/free-fire/$id': typeof PurchaseFreeFireIdRoute
+  '/roblox/checkout/$id': typeof RobloxCheckoutIdRoute
+  '/roblox/purchase/$id': typeof RobloxPurchaseIdRoute
+  '/valorant/checkout/$id': typeof ValorantCheckoutIdRoute
+  '/valorant/purchase/$id': typeof ValorantPurchaseIdRoute
+  '/api/auth/callback/google': typeof ApiAuthCallbackGoogleRoute
+  '/midasbuy/$countryCode/buy/bgmi': typeof MidasbuyCountryCodeBuyBgmiRoute
+  '/midasbuy/$countryCode/buy/car': typeof MidasbuyCountryCodeBuyCarRoute
+  '/midasbuy/$countryCode/buy/freefire': typeof MidasbuyCountryCodeBuyFreefireRoute
+  '/midasbuy/$countryCode/buy/honorofkings': typeof MidasbuyCountryCodeBuyHonorofkingsRoute
+  '/midasbuy/$countryCode/buy/pubgm': typeof MidasbuyCountryCodeBuyPubgmRoute
+  '/midasbuy/$countryCode/buy/roblox': typeof MidasbuyCountryCodeBuyRobloxRoute
+  '/midasbuy/$countryCode/buy/valorant': typeof MidasbuyCountryCodeBuyValorantRoute
+  '/midasbuy/$countryCode/game/arenabreakout': typeof MidasbuyCountryCodeGameArenabreakoutRoute
+  '/midasbuy/$countryCode/game/deltaforce': typeof MidasbuyCountryCodeGameDeltaforceRoute
+  '/midasbuy/$countryCode/game/dragonheir': typeof MidasbuyCountryCodeGameDragonheirRoute
+  '/midasbuy/$countryCode/game/honorofkings': typeof MidasbuyCountryCodeGameHonorofkingsRoute
+  '/midasbuy/$countryCode/game/ludo': typeof MidasbuyCountryCodeGameLudoRoute
+  '/midasbuy/$countryCode/game/nba': typeof MidasbuyCountryCodeGameNbaRoute
+  '/midasbuy/$countryCode/game/undawn': typeof MidasbuyCountryCodeGameUndawnRoute
+  '/midasbuy/buy/pubgm/$section': typeof MidasbuyBuyPubgmSectionRoute
+  '/midasbuy/$countryCode/buy/pubgm/$section': typeof MidasbuyCountryCodeBuyPubgmSectionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about-midasbuy': typeof AboutMidasbuyRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRoute
+  '/bgmi': typeof BgmiRoute
+  '/blogs': typeof BlogsRoute
+  '/car-purchase': typeof CarPurchaseRoute
+  '/careers': typeof CareersRoute
+  '/contact-us': typeof ContactUsRoute
+  '/cookie-policy': typeof CookiePolicyRoute
+  '/copyright-notice': typeof CopyrightNoticeRoute
+  '/countries': typeof CountriesRoute
+  '/coupons': typeof CouponsRoute
+  '/customer-reviews': typeof CustomerReviewsRoute
+  '/dashboard': typeof DashboardRoute
+  '/events': typeof EventsRoute
+  '/faqs': typeof FaqsRoute
+  '/free-fire': typeof FreeFireRoute
+  '/gaming-shop': typeof GamingShopRoute
+  '/help-center': typeof HelpCenterRoute
+  '/honor-of-kings': typeof HonorOfKingsRoute
+  '/ip-detector': typeof IpDetectorRoute
+  '/my-feedbacks': typeof MyFeedbacksRoute
+  '/notifications': typeof NotificationsRoute
+  '/order-cancelled': typeof OrderCancelledRoute
+  '/order-center': typeof OrderCenterRoute
+  '/partners': typeof PartnersRoute
+  '/payment-canceled': typeof PaymentCanceledRoute
+  '/payment-issues': typeof PaymentIssuesRoute
+  '/player-id': typeof PlayerIdRoute
+  '/press': typeof PressRoute
+  '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/profile': typeof ProfileRoute
+  '/pubg-accounts': typeof PubgAccountsRoute
+  '/pubg-mobile': typeof PubgMobileRoute
+  '/purchase-history': typeof PurchaseHistoryRoute
+  '/redeem': typeof RedeemRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/roblox': typeof RobloxRoute
+  '/security': typeof SecurityRoute
+  '/terms-of-service': typeof TermsOfServiceRoute
+  '/thank-you': typeof ThankYouRoute
+  '/thankyou': typeof ThankyouRoute
+  '/track-orders': typeof TrackOrdersRoute
+  '/valorant': typeof ValorantRoute
+  '/_legacy/payment-success': typeof LegacyPaymentSuccessRoute
+  '/auth_/callback': typeof AuthCallbackRoute
+  '/blog_/$slug': typeof BlogSlugRoute
+  '/checkout_/$id': typeof CheckoutIdRoute
+  '/midasbuy_/$countryCode': typeof MidasbuyCountryCodeRoute
+  '/pay_/card': typeof PayCardRoute
+  '/pay_/easypaisa': typeof PayEasypaisaRoute
+  '/pay_/jazzcash': typeof PayJazzcashRoute
+  '/payment_/failed': typeof PaymentFailedRoute
+  '/payment_/paypro-return': typeof PaymentPayproReturnRoute
+  '/payment_/success': typeof PaymentSuccessRoute
+  '/purchase_/$id': typeof PurchaseIdRoute
+  '/shop_/videos': typeof ShopVideosRoute
+  '/blog_/$countryCode_/$slug': typeof BlogCountryCodeSlugRoute
+  '/checkout_/free-fire_/$id': typeof CheckoutFreeFireIdRoute
+  '/honor-of-kings_/purchase_/$id': typeof HonorOfKingsPurchaseIdRoute
+  '/midasbuy_/buy_/freefire': typeof MidasbuyBuyFreefireRoute
+  '/midasbuy_/buy_/pubgm': typeof MidasbuyBuyPubgmRoute
+  '/pubg-accounts_/checkout_/$id': typeof PubgAccountsCheckoutIdRoute
+  '/purchase_/free-fire_/$id': typeof PurchaseFreeFireIdRoute
+  '/roblox_/checkout_/$id': typeof RobloxCheckoutIdRoute
+  '/roblox_/purchase_/$id': typeof RobloxPurchaseIdRoute
+  '/valorant_/checkout_/$id': typeof ValorantCheckoutIdRoute
+  '/valorant_/purchase_/$id': typeof ValorantPurchaseIdRoute
+  '/api_/auth_/callback_/google': typeof ApiAuthCallbackGoogleRoute
+  '/midasbuy_/$countryCode_/buy_/bgmi': typeof MidasbuyCountryCodeBuyBgmiRoute
+  '/midasbuy_/$countryCode_/buy_/car': typeof MidasbuyCountryCodeBuyCarRoute
+  '/midasbuy_/$countryCode_/buy_/freefire': typeof MidasbuyCountryCodeBuyFreefireRoute
+  '/midasbuy_/$countryCode_/buy_/honorofkings': typeof MidasbuyCountryCodeBuyHonorofkingsRoute
+  '/midasbuy_/$countryCode_/buy_/pubgm': typeof MidasbuyCountryCodeBuyPubgmRoute
+  '/midasbuy_/$countryCode_/buy_/roblox': typeof MidasbuyCountryCodeBuyRobloxRoute
+  '/midasbuy_/$countryCode_/buy_/valorant': typeof MidasbuyCountryCodeBuyValorantRoute
+  '/midasbuy_/$countryCode_/game_/arenabreakout': typeof MidasbuyCountryCodeGameArenabreakoutRoute
+  '/midasbuy_/$countryCode_/game_/deltaforce': typeof MidasbuyCountryCodeGameDeltaforceRoute
+  '/midasbuy_/$countryCode_/game_/dragonheir': typeof MidasbuyCountryCodeGameDragonheirRoute
+  '/midasbuy_/$countryCode_/game_/honorofkings': typeof MidasbuyCountryCodeGameHonorofkingsRoute
+  '/midasbuy_/$countryCode_/game_/ludo': typeof MidasbuyCountryCodeGameLudoRoute
+  '/midasbuy_/$countryCode_/game_/nba': typeof MidasbuyCountryCodeGameNbaRoute
+  '/midasbuy_/$countryCode_/game_/undawn': typeof MidasbuyCountryCodeGameUndawnRoute
+  '/midasbuy_/buy_/pubgm_/$section': typeof MidasbuyBuyPubgmSectionRoute
+  '/midasbuy_/$countryCode_/buy_/pubgm_/$section': typeof MidasbuyCountryCodeBuyPubgmSectionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about-midasbuy'
+    | '/admin'
+    | '/auth'
+    | '/bgmi'
+    | '/blogs'
+    | '/car-purchase'
+    | '/careers'
+    | '/contact-us'
+    | '/cookie-policy'
+    | '/copyright-notice'
+    | '/countries'
+    | '/coupons'
+    | '/customer-reviews'
+    | '/dashboard'
+    | '/events'
+    | '/faqs'
+    | '/free-fire'
+    | '/gaming-shop'
+    | '/help-center'
+    | '/honor-of-kings'
+    | '/ip-detector'
+    | '/my-feedbacks'
+    | '/notifications'
+    | '/order-cancelled'
+    | '/order-center'
+    | '/partners'
+    | '/payment-canceled'
+    | '/payment-issues'
+    | '/player-id'
+    | '/press'
+    | '/pricing'
+    | '/privacy-policy'
+    | '/profile'
+    | '/pubg-accounts'
+    | '/pubg-mobile'
+    | '/purchase-history'
+    | '/redeem'
+    | '/refund-policy'
+    | '/reset-password'
+    | '/roblox'
+    | '/security'
+    | '/terms-of-service'
+    | '/thank-you'
+    | '/thankyou'
+    | '/track-orders'
+    | '/valorant'
+    | '/payment-success'
+    | '/auth/callback'
+    | '/blog/$slug'
+    | '/checkout/$id'
+    | '/midasbuy/$countryCode'
+    | '/pay/card'
+    | '/pay/easypaisa'
+    | '/pay/jazzcash'
+    | '/payment/failed'
+    | '/payment/paypro-return'
+    | '/payment/success'
+    | '/purchase/$id'
+    | '/shop/videos'
+    | '/blog/$countryCode/$slug'
+    | '/checkout/free-fire/$id'
+    | '/honor-of-kings/purchase/$id'
+    | '/midasbuy/buy/freefire'
+    | '/midasbuy/buy/pubgm'
+    | '/pubg-accounts/checkout/$id'
+    | '/purchase/free-fire/$id'
+    | '/roblox/checkout/$id'
+    | '/roblox/purchase/$id'
+    | '/valorant/checkout/$id'
+    | '/valorant/purchase/$id'
+    | '/api/auth/callback/google'
+    | '/midasbuy/$countryCode/buy/bgmi'
+    | '/midasbuy/$countryCode/buy/car'
+    | '/midasbuy/$countryCode/buy/freefire'
+    | '/midasbuy/$countryCode/buy/honorofkings'
+    | '/midasbuy/$countryCode/buy/pubgm'
+    | '/midasbuy/$countryCode/buy/roblox'
+    | '/midasbuy/$countryCode/buy/valorant'
+    | '/midasbuy/$countryCode/game/arenabreakout'
+    | '/midasbuy/$countryCode/game/deltaforce'
+    | '/midasbuy/$countryCode/game/dragonheir'
+    | '/midasbuy/$countryCode/game/honorofkings'
+    | '/midasbuy/$countryCode/game/ludo'
+    | '/midasbuy/$countryCode/game/nba'
+    | '/midasbuy/$countryCode/game/undawn'
+    | '/midasbuy/buy/pubgm/$section'
+    | '/midasbuy/$countryCode/buy/pubgm/$section'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about-midasbuy'
+    | '/admin'
+    | '/auth'
+    | '/bgmi'
+    | '/blogs'
+    | '/car-purchase'
+    | '/careers'
+    | '/contact-us'
+    | '/cookie-policy'
+    | '/copyright-notice'
+    | '/countries'
+    | '/coupons'
+    | '/customer-reviews'
+    | '/dashboard'
+    | '/events'
+    | '/faqs'
+    | '/free-fire'
+    | '/gaming-shop'
+    | '/help-center'
+    | '/honor-of-kings'
+    | '/ip-detector'
+    | '/my-feedbacks'
+    | '/notifications'
+    | '/order-cancelled'
+    | '/order-center'
+    | '/partners'
+    | '/payment-canceled'
+    | '/payment-issues'
+    | '/player-id'
+    | '/press'
+    | '/pricing'
+    | '/privacy-policy'
+    | '/profile'
+    | '/pubg-accounts'
+    | '/pubg-mobile'
+    | '/purchase-history'
+    | '/redeem'
+    | '/refund-policy'
+    | '/reset-password'
+    | '/roblox'
+    | '/security'
+    | '/terms-of-service'
+    | '/thank-you'
+    | '/thankyou'
+    | '/track-orders'
+    | '/valorant'
+    | '/payment-success'
+    | '/auth/callback'
+    | '/blog/$slug'
+    | '/checkout/$id'
+    | '/midasbuy/$countryCode'
+    | '/pay/card'
+    | '/pay/easypaisa'
+    | '/pay/jazzcash'
+    | '/payment/failed'
+    | '/payment/paypro-return'
+    | '/payment/success'
+    | '/purchase/$id'
+    | '/shop/videos'
+    | '/blog/$countryCode/$slug'
+    | '/checkout/free-fire/$id'
+    | '/honor-of-kings/purchase/$id'
+    | '/midasbuy/buy/freefire'
+    | '/midasbuy/buy/pubgm'
+    | '/pubg-accounts/checkout/$id'
+    | '/purchase/free-fire/$id'
+    | '/roblox/checkout/$id'
+    | '/roblox/purchase/$id'
+    | '/valorant/checkout/$id'
+    | '/valorant/purchase/$id'
+    | '/api/auth/callback/google'
+    | '/midasbuy/$countryCode/buy/bgmi'
+    | '/midasbuy/$countryCode/buy/car'
+    | '/midasbuy/$countryCode/buy/freefire'
+    | '/midasbuy/$countryCode/buy/honorofkings'
+    | '/midasbuy/$countryCode/buy/pubgm'
+    | '/midasbuy/$countryCode/buy/roblox'
+    | '/midasbuy/$countryCode/buy/valorant'
+    | '/midasbuy/$countryCode/game/arenabreakout'
+    | '/midasbuy/$countryCode/game/deltaforce'
+    | '/midasbuy/$countryCode/game/dragonheir'
+    | '/midasbuy/$countryCode/game/honorofkings'
+    | '/midasbuy/$countryCode/game/ludo'
+    | '/midasbuy/$countryCode/game/nba'
+    | '/midasbuy/$countryCode/game/undawn'
+    | '/midasbuy/buy/pubgm/$section'
+    | '/midasbuy/$countryCode/buy/pubgm/$section'
+  id:
+    | '__root__'
+    | '/'
+    | '/about-midasbuy'
+    | '/admin'
+    | '/auth'
+    | '/bgmi'
+    | '/blogs'
+    | '/car-purchase'
+    | '/careers'
+    | '/contact-us'
+    | '/cookie-policy'
+    | '/copyright-notice'
+    | '/countries'
+    | '/coupons'
+    | '/customer-reviews'
+    | '/dashboard'
+    | '/events'
+    | '/faqs'
+    | '/free-fire'
+    | '/gaming-shop'
+    | '/help-center'
+    | '/honor-of-kings'
+    | '/ip-detector'
+    | '/my-feedbacks'
+    | '/notifications'
+    | '/order-cancelled'
+    | '/order-center'
+    | '/partners'
+    | '/payment-canceled'
+    | '/payment-issues'
+    | '/player-id'
+    | '/press'
+    | '/pricing'
+    | '/privacy-policy'
+    | '/profile'
+    | '/pubg-accounts'
+    | '/pubg-mobile'
+    | '/purchase-history'
+    | '/redeem'
+    | '/refund-policy'
+    | '/reset-password'
+    | '/roblox'
+    | '/security'
+    | '/terms-of-service'
+    | '/thank-you'
+    | '/thankyou'
+    | '/track-orders'
+    | '/valorant'
+    | '/_legacy/payment-success'
+    | '/auth_/callback'
+    | '/blog_/$slug'
+    | '/checkout_/$id'
+    | '/midasbuy_/$countryCode'
+    | '/pay_/card'
+    | '/pay_/easypaisa'
+    | '/pay_/jazzcash'
+    | '/payment_/failed'
+    | '/payment_/paypro-return'
+    | '/payment_/success'
+    | '/purchase_/$id'
+    | '/shop_/videos'
+    | '/blog_/$countryCode_/$slug'
+    | '/checkout_/free-fire_/$id'
+    | '/honor-of-kings_/purchase_/$id'
+    | '/midasbuy_/buy_/freefire'
+    | '/midasbuy_/buy_/pubgm'
+    | '/pubg-accounts_/checkout_/$id'
+    | '/purchase_/free-fire_/$id'
+    | '/roblox_/checkout_/$id'
+    | '/roblox_/purchase_/$id'
+    | '/valorant_/checkout_/$id'
+    | '/valorant_/purchase_/$id'
+    | '/api_/auth_/callback_/google'
+    | '/midasbuy_/$countryCode_/buy_/bgmi'
+    | '/midasbuy_/$countryCode_/buy_/car'
+    | '/midasbuy_/$countryCode_/buy_/freefire'
+    | '/midasbuy_/$countryCode_/buy_/honorofkings'
+    | '/midasbuy_/$countryCode_/buy_/pubgm'
+    | '/midasbuy_/$countryCode_/buy_/roblox'
+    | '/midasbuy_/$countryCode_/buy_/valorant'
+    | '/midasbuy_/$countryCode_/game_/arenabreakout'
+    | '/midasbuy_/$countryCode_/game_/deltaforce'
+    | '/midasbuy_/$countryCode_/game_/dragonheir'
+    | '/midasbuy_/$countryCode_/game_/honorofkings'
+    | '/midasbuy_/$countryCode_/game_/ludo'
+    | '/midasbuy_/$countryCode_/game_/nba'
+    | '/midasbuy_/$countryCode_/game_/undawn'
+    | '/midasbuy_/buy_/pubgm_/$section'
+    | '/midasbuy_/$countryCode_/buy_/pubgm_/$section'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutMidasbuyRoute: typeof AboutMidasbuyRoute
+  AdminRoute: typeof AdminRoute
+  AuthRoute: typeof AuthRoute
+  BgmiRoute: typeof BgmiRoute
+  BlogsRoute: typeof BlogsRoute
+  CarPurchaseRoute: typeof CarPurchaseRoute
+  CareersRoute: typeof CareersRoute
+  ContactUsRoute: typeof ContactUsRoute
+  CookiePolicyRoute: typeof CookiePolicyRoute
+  CopyrightNoticeRoute: typeof CopyrightNoticeRoute
+  CountriesRoute: typeof CountriesRoute
+  CouponsRoute: typeof CouponsRoute
+  CustomerReviewsRoute: typeof CustomerReviewsRoute
+  DashboardRoute: typeof DashboardRoute
+  EventsRoute: typeof EventsRoute
+  FaqsRoute: typeof FaqsRoute
+  FreeFireRoute: typeof FreeFireRoute
+  GamingShopRoute: typeof GamingShopRoute
+  HelpCenterRoute: typeof HelpCenterRoute
+  HonorOfKingsRoute: typeof HonorOfKingsRoute
+  IpDetectorRoute: typeof IpDetectorRoute
+  MyFeedbacksRoute: typeof MyFeedbacksRoute
+  NotificationsRoute: typeof NotificationsRoute
+  OrderCancelledRoute: typeof OrderCancelledRoute
+  OrderCenterRoute: typeof OrderCenterRoute
+  PartnersRoute: typeof PartnersRoute
+  PaymentCanceledRoute: typeof PaymentCanceledRoute
+  PaymentIssuesRoute: typeof PaymentIssuesRoute
+  PlayerIdRoute: typeof PlayerIdRoute
+  PressRoute: typeof PressRoute
+  PricingRoute: typeof PricingRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  ProfileRoute: typeof ProfileRoute
+  PubgAccountsRoute: typeof PubgAccountsRoute
+  PubgMobileRoute: typeof PubgMobileRoute
+  PurchaseHistoryRoute: typeof PurchaseHistoryRoute
+  RedeemRoute: typeof RedeemRoute
+  RefundPolicyRoute: typeof RefundPolicyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  RobloxRoute: typeof RobloxRoute
+  SecurityRoute: typeof SecurityRoute
+  TermsOfServiceRoute: typeof TermsOfServiceRoute
+  ThankYouRoute: typeof ThankYouRoute
+  ThankyouRoute: typeof ThankyouRoute
+  TrackOrdersRoute: typeof TrackOrdersRoute
+  ValorantRoute: typeof ValorantRoute
+  LegacyPaymentSuccessRoute: typeof LegacyPaymentSuccessRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  CheckoutIdRoute: typeof CheckoutIdRoute
+  MidasbuyCountryCodeRoute: typeof MidasbuyCountryCodeRoute
+  PayCardRoute: typeof PayCardRoute
+  PayEasypaisaRoute: typeof PayEasypaisaRoute
+  PayJazzcashRoute: typeof PayJazzcashRoute
+  PaymentFailedRoute: typeof PaymentFailedRoute
+  PaymentPayproReturnRoute: typeof PaymentPayproReturnRoute
+  PaymentSuccessRoute: typeof PaymentSuccessRoute
+  PurchaseIdRoute: typeof PurchaseIdRoute
+  ShopVideosRoute: typeof ShopVideosRoute
+  BlogCountryCodeSlugRoute: typeof BlogCountryCodeSlugRoute
+  CheckoutFreeFireIdRoute: typeof CheckoutFreeFireIdRoute
+  HonorOfKingsPurchaseIdRoute: typeof HonorOfKingsPurchaseIdRoute
+  MidasbuyBuyFreefireRoute: typeof MidasbuyBuyFreefireRoute
+  MidasbuyBuyPubgmRoute: typeof MidasbuyBuyPubgmRoute
+  PubgAccountsCheckoutIdRoute: typeof PubgAccountsCheckoutIdRoute
+  PurchaseFreeFireIdRoute: typeof PurchaseFreeFireIdRoute
+  RobloxCheckoutIdRoute: typeof RobloxCheckoutIdRoute
+  RobloxPurchaseIdRoute: typeof RobloxPurchaseIdRoute
+  ValorantCheckoutIdRoute: typeof ValorantCheckoutIdRoute
+  ValorantPurchaseIdRoute: typeof ValorantPurchaseIdRoute
+  ApiAuthCallbackGoogleRoute: typeof ApiAuthCallbackGoogleRoute
+  MidasbuyCountryCodeBuyBgmiRoute: typeof MidasbuyCountryCodeBuyBgmiRoute
+  MidasbuyCountryCodeBuyCarRoute: typeof MidasbuyCountryCodeBuyCarRoute
+  MidasbuyCountryCodeBuyFreefireRoute: typeof MidasbuyCountryCodeBuyFreefireRoute
+  MidasbuyCountryCodeBuyHonorofkingsRoute: typeof MidasbuyCountryCodeBuyHonorofkingsRoute
+  MidasbuyCountryCodeBuyPubgmRoute: typeof MidasbuyCountryCodeBuyPubgmRoute
+  MidasbuyCountryCodeBuyRobloxRoute: typeof MidasbuyCountryCodeBuyRobloxRoute
+  MidasbuyCountryCodeBuyValorantRoute: typeof MidasbuyCountryCodeBuyValorantRoute
+  MidasbuyCountryCodeGameArenabreakoutRoute: typeof MidasbuyCountryCodeGameArenabreakoutRoute
+  MidasbuyCountryCodeGameDeltaforceRoute: typeof MidasbuyCountryCodeGameDeltaforceRoute
+  MidasbuyCountryCodeGameDragonheirRoute: typeof MidasbuyCountryCodeGameDragonheirRoute
+  MidasbuyCountryCodeGameHonorofkingsRoute: typeof MidasbuyCountryCodeGameHonorofkingsRoute
+  MidasbuyCountryCodeGameLudoRoute: typeof MidasbuyCountryCodeGameLudoRoute
+  MidasbuyCountryCodeGameNbaRoute: typeof MidasbuyCountryCodeGameNbaRoute
+  MidasbuyCountryCodeGameUndawnRoute: typeof MidasbuyCountryCodeGameUndawnRoute
+  MidasbuyBuyPubgmSectionRoute: typeof MidasbuyBuyPubgmSectionRoute
+  MidasbuyCountryCodeBuyPubgmSectionRoute: typeof MidasbuyCountryCodeBuyPubgmSectionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +1198,713 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about-midasbuy': {
+      id: '/about-midasbuy'
+      path: '/about-midasbuy'
+      fullPath: '/about-midasbuy'
+      preLoaderRoute: typeof AboutMidasbuyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bgmi': {
+      id: '/bgmi'
+      path: '/bgmi'
+      fullPath: '/bgmi'
+      preLoaderRoute: typeof BgmiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blogs': {
+      id: '/blogs'
+      path: '/blogs'
+      fullPath: '/blogs'
+      preLoaderRoute: typeof BlogsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/car-purchase': {
+      id: '/car-purchase'
+      path: '/car-purchase'
+      fullPath: '/car-purchase'
+      preLoaderRoute: typeof CarPurchaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/careers': {
+      id: '/careers'
+      path: '/careers'
+      fullPath: '/careers'
+      preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact-us': {
+      id: '/contact-us'
+      path: '/contact-us'
+      fullPath: '/contact-us'
+      preLoaderRoute: typeof ContactUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookie-policy': {
+      id: '/cookie-policy'
+      path: '/cookie-policy'
+      fullPath: '/cookie-policy'
+      preLoaderRoute: typeof CookiePolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/copyright-notice': {
+      id: '/copyright-notice'
+      path: '/copyright-notice'
+      fullPath: '/copyright-notice'
+      preLoaderRoute: typeof CopyrightNoticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/countries': {
+      id: '/countries'
+      path: '/countries'
+      fullPath: '/countries'
+      preLoaderRoute: typeof CountriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coupons': {
+      id: '/coupons'
+      path: '/coupons'
+      fullPath: '/coupons'
+      preLoaderRoute: typeof CouponsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer-reviews': {
+      id: '/customer-reviews'
+      path: '/customer-reviews'
+      fullPath: '/customer-reviews'
+      preLoaderRoute: typeof CustomerReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-fire': {
+      id: '/free-fire'
+      path: '/free-fire'
+      fullPath: '/free-fire'
+      preLoaderRoute: typeof FreeFireRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gaming-shop': {
+      id: '/gaming-shop'
+      path: '/gaming-shop'
+      fullPath: '/gaming-shop'
+      preLoaderRoute: typeof GamingShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help-center': {
+      id: '/help-center'
+      path: '/help-center'
+      fullPath: '/help-center'
+      preLoaderRoute: typeof HelpCenterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/honor-of-kings': {
+      id: '/honor-of-kings'
+      path: '/honor-of-kings'
+      fullPath: '/honor-of-kings'
+      preLoaderRoute: typeof HonorOfKingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ip-detector': {
+      id: '/ip-detector'
+      path: '/ip-detector'
+      fullPath: '/ip-detector'
+      preLoaderRoute: typeof IpDetectorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-feedbacks': {
+      id: '/my-feedbacks'
+      path: '/my-feedbacks'
+      fullPath: '/my-feedbacks'
+      preLoaderRoute: typeof MyFeedbacksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-cancelled': {
+      id: '/order-cancelled'
+      path: '/order-cancelled'
+      fullPath: '/order-cancelled'
+      preLoaderRoute: typeof OrderCancelledRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-center': {
+      id: '/order-center'
+      path: '/order-center'
+      fullPath: '/order-center'
+      preLoaderRoute: typeof OrderCenterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payment-canceled': {
+      id: '/payment-canceled'
+      path: '/payment-canceled'
+      fullPath: '/payment-canceled'
+      preLoaderRoute: typeof PaymentCanceledRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payment-issues': {
+      id: '/payment-issues'
+      path: '/payment-issues'
+      fullPath: '/payment-issues'
+      preLoaderRoute: typeof PaymentIssuesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/player-id': {
+      id: '/player-id'
+      path: '/player-id'
+      fullPath: '/player-id'
+      preLoaderRoute: typeof PlayerIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/press': {
+      id: '/press'
+      path: '/press'
+      fullPath: '/press'
+      preLoaderRoute: typeof PressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pubg-accounts': {
+      id: '/pubg-accounts'
+      path: '/pubg-accounts'
+      fullPath: '/pubg-accounts'
+      preLoaderRoute: typeof PubgAccountsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pubg-mobile': {
+      id: '/pubg-mobile'
+      path: '/pubg-mobile'
+      fullPath: '/pubg-mobile'
+      preLoaderRoute: typeof PubgMobileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/purchase-history': {
+      id: '/purchase-history'
+      path: '/purchase-history'
+      fullPath: '/purchase-history'
+      preLoaderRoute: typeof PurchaseHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/redeem': {
+      id: '/redeem'
+      path: '/redeem'
+      fullPath: '/redeem'
+      preLoaderRoute: typeof RedeemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roblox': {
+      id: '/roblox'
+      path: '/roblox'
+      fullPath: '/roblox'
+      preLoaderRoute: typeof RobloxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-of-service': {
+      id: '/terms-of-service'
+      path: '/terms-of-service'
+      fullPath: '/terms-of-service'
+      preLoaderRoute: typeof TermsOfServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thank-you': {
+      id: '/thank-you'
+      path: '/thank-you'
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thankyou': {
+      id: '/thankyou'
+      path: '/thankyou'
+      fullPath: '/thankyou'
+      preLoaderRoute: typeof ThankyouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/track-orders': {
+      id: '/track-orders'
+      path: '/track-orders'
+      fullPath: '/track-orders'
+      preLoaderRoute: typeof TrackOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/valorant': {
+      id: '/valorant'
+      path: '/valorant'
+      fullPath: '/valorant'
+      preLoaderRoute: typeof ValorantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_legacy/payment-success': {
+      id: '/_legacy/payment-success'
+      path: '/payment-success'
+      fullPath: '/payment-success'
+      preLoaderRoute: typeof LegacyPaymentSuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth_/callback': {
+      id: '/auth_/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/$slug': {
+      id: '/blog_/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout_/$id': {
+      id: '/checkout_/$id'
+      path: '/checkout/$id'
+      fullPath: '/checkout/$id'
+      preLoaderRoute: typeof CheckoutIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode': {
+      id: '/midasbuy_/$countryCode'
+      path: '/midasbuy/$countryCode'
+      fullPath: '/midasbuy/$countryCode'
+      preLoaderRoute: typeof MidasbuyCountryCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pay_/card': {
+      id: '/pay_/card'
+      path: '/pay/card'
+      fullPath: '/pay/card'
+      preLoaderRoute: typeof PayCardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pay_/easypaisa': {
+      id: '/pay_/easypaisa'
+      path: '/pay/easypaisa'
+      fullPath: '/pay/easypaisa'
+      preLoaderRoute: typeof PayEasypaisaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pay_/jazzcash': {
+      id: '/pay_/jazzcash'
+      path: '/pay/jazzcash'
+      fullPath: '/pay/jazzcash'
+      preLoaderRoute: typeof PayJazzcashRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payment_/failed': {
+      id: '/payment_/failed'
+      path: '/payment/failed'
+      fullPath: '/payment/failed'
+      preLoaderRoute: typeof PaymentFailedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payment_/paypro-return': {
+      id: '/payment_/paypro-return'
+      path: '/payment/paypro-return'
+      fullPath: '/payment/paypro-return'
+      preLoaderRoute: typeof PaymentPayproReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payment_/success': {
+      id: '/payment_/success'
+      path: '/payment/success'
+      fullPath: '/payment/success'
+      preLoaderRoute: typeof PaymentSuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/purchase_/$id': {
+      id: '/purchase_/$id'
+      path: '/purchase/$id'
+      fullPath: '/purchase/$id'
+      preLoaderRoute: typeof PurchaseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop_/videos': {
+      id: '/shop_/videos'
+      path: '/shop/videos'
+      fullPath: '/shop/videos'
+      preLoaderRoute: typeof ShopVideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/$countryCode_/$slug': {
+      id: '/blog_/$countryCode_/$slug'
+      path: '/blog/$countryCode/$slug'
+      fullPath: '/blog/$countryCode/$slug'
+      preLoaderRoute: typeof BlogCountryCodeSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout_/free-fire_/$id': {
+      id: '/checkout_/free-fire_/$id'
+      path: '/checkout/free-fire/$id'
+      fullPath: '/checkout/free-fire/$id'
+      preLoaderRoute: typeof CheckoutFreeFireIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/honor-of-kings_/purchase_/$id': {
+      id: '/honor-of-kings_/purchase_/$id'
+      path: '/honor-of-kings/purchase/$id'
+      fullPath: '/honor-of-kings/purchase/$id'
+      preLoaderRoute: typeof HonorOfKingsPurchaseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/buy_/freefire': {
+      id: '/midasbuy_/buy_/freefire'
+      path: '/midasbuy/buy/freefire'
+      fullPath: '/midasbuy/buy/freefire'
+      preLoaderRoute: typeof MidasbuyBuyFreefireRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/buy_/pubgm': {
+      id: '/midasbuy_/buy_/pubgm'
+      path: '/midasbuy/buy/pubgm'
+      fullPath: '/midasbuy/buy/pubgm'
+      preLoaderRoute: typeof MidasbuyBuyPubgmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pubg-accounts_/checkout_/$id': {
+      id: '/pubg-accounts_/checkout_/$id'
+      path: '/pubg-accounts/checkout/$id'
+      fullPath: '/pubg-accounts/checkout/$id'
+      preLoaderRoute: typeof PubgAccountsCheckoutIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/purchase_/free-fire_/$id': {
+      id: '/purchase_/free-fire_/$id'
+      path: '/purchase/free-fire/$id'
+      fullPath: '/purchase/free-fire/$id'
+      preLoaderRoute: typeof PurchaseFreeFireIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roblox_/checkout_/$id': {
+      id: '/roblox_/checkout_/$id'
+      path: '/roblox/checkout/$id'
+      fullPath: '/roblox/checkout/$id'
+      preLoaderRoute: typeof RobloxCheckoutIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roblox_/purchase_/$id': {
+      id: '/roblox_/purchase_/$id'
+      path: '/roblox/purchase/$id'
+      fullPath: '/roblox/purchase/$id'
+      preLoaderRoute: typeof RobloxPurchaseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/valorant_/checkout_/$id': {
+      id: '/valorant_/checkout_/$id'
+      path: '/valorant/checkout/$id'
+      fullPath: '/valorant/checkout/$id'
+      preLoaderRoute: typeof ValorantCheckoutIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/valorant_/purchase_/$id': {
+      id: '/valorant_/purchase_/$id'
+      path: '/valorant/purchase/$id'
+      fullPath: '/valorant/purchase/$id'
+      preLoaderRoute: typeof ValorantPurchaseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api_/auth_/callback_/google': {
+      id: '/api_/auth_/callback_/google'
+      path: '/api/auth/callback/google'
+      fullPath: '/api/auth/callback/google'
+      preLoaderRoute: typeof ApiAuthCallbackGoogleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/buy_/bgmi': {
+      id: '/midasbuy_/$countryCode_/buy_/bgmi'
+      path: '/midasbuy/$countryCode/buy/bgmi'
+      fullPath: '/midasbuy/$countryCode/buy/bgmi'
+      preLoaderRoute: typeof MidasbuyCountryCodeBuyBgmiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/buy_/car': {
+      id: '/midasbuy_/$countryCode_/buy_/car'
+      path: '/midasbuy/$countryCode/buy/car'
+      fullPath: '/midasbuy/$countryCode/buy/car'
+      preLoaderRoute: typeof MidasbuyCountryCodeBuyCarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/buy_/freefire': {
+      id: '/midasbuy_/$countryCode_/buy_/freefire'
+      path: '/midasbuy/$countryCode/buy/freefire'
+      fullPath: '/midasbuy/$countryCode/buy/freefire'
+      preLoaderRoute: typeof MidasbuyCountryCodeBuyFreefireRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/buy_/honorofkings': {
+      id: '/midasbuy_/$countryCode_/buy_/honorofkings'
+      path: '/midasbuy/$countryCode/buy/honorofkings'
+      fullPath: '/midasbuy/$countryCode/buy/honorofkings'
+      preLoaderRoute: typeof MidasbuyCountryCodeBuyHonorofkingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/buy_/pubgm': {
+      id: '/midasbuy_/$countryCode_/buy_/pubgm'
+      path: '/midasbuy/$countryCode/buy/pubgm'
+      fullPath: '/midasbuy/$countryCode/buy/pubgm'
+      preLoaderRoute: typeof MidasbuyCountryCodeBuyPubgmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/buy_/roblox': {
+      id: '/midasbuy_/$countryCode_/buy_/roblox'
+      path: '/midasbuy/$countryCode/buy/roblox'
+      fullPath: '/midasbuy/$countryCode/buy/roblox'
+      preLoaderRoute: typeof MidasbuyCountryCodeBuyRobloxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/buy_/valorant': {
+      id: '/midasbuy_/$countryCode_/buy_/valorant'
+      path: '/midasbuy/$countryCode/buy/valorant'
+      fullPath: '/midasbuy/$countryCode/buy/valorant'
+      preLoaderRoute: typeof MidasbuyCountryCodeBuyValorantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/game_/arenabreakout': {
+      id: '/midasbuy_/$countryCode_/game_/arenabreakout'
+      path: '/midasbuy/$countryCode/game/arenabreakout'
+      fullPath: '/midasbuy/$countryCode/game/arenabreakout'
+      preLoaderRoute: typeof MidasbuyCountryCodeGameArenabreakoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/game_/deltaforce': {
+      id: '/midasbuy_/$countryCode_/game_/deltaforce'
+      path: '/midasbuy/$countryCode/game/deltaforce'
+      fullPath: '/midasbuy/$countryCode/game/deltaforce'
+      preLoaderRoute: typeof MidasbuyCountryCodeGameDeltaforceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/game_/dragonheir': {
+      id: '/midasbuy_/$countryCode_/game_/dragonheir'
+      path: '/midasbuy/$countryCode/game/dragonheir'
+      fullPath: '/midasbuy/$countryCode/game/dragonheir'
+      preLoaderRoute: typeof MidasbuyCountryCodeGameDragonheirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/game_/honorofkings': {
+      id: '/midasbuy_/$countryCode_/game_/honorofkings'
+      path: '/midasbuy/$countryCode/game/honorofkings'
+      fullPath: '/midasbuy/$countryCode/game/honorofkings'
+      preLoaderRoute: typeof MidasbuyCountryCodeGameHonorofkingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/game_/ludo': {
+      id: '/midasbuy_/$countryCode_/game_/ludo'
+      path: '/midasbuy/$countryCode/game/ludo'
+      fullPath: '/midasbuy/$countryCode/game/ludo'
+      preLoaderRoute: typeof MidasbuyCountryCodeGameLudoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/game_/nba': {
+      id: '/midasbuy_/$countryCode_/game_/nba'
+      path: '/midasbuy/$countryCode/game/nba'
+      fullPath: '/midasbuy/$countryCode/game/nba'
+      preLoaderRoute: typeof MidasbuyCountryCodeGameNbaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/game_/undawn': {
+      id: '/midasbuy_/$countryCode_/game_/undawn'
+      path: '/midasbuy/$countryCode/game/undawn'
+      fullPath: '/midasbuy/$countryCode/game/undawn'
+      preLoaderRoute: typeof MidasbuyCountryCodeGameUndawnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/buy_/pubgm_/$section': {
+      id: '/midasbuy_/buy_/pubgm_/$section'
+      path: '/midasbuy/buy/pubgm/$section'
+      fullPath: '/midasbuy/buy/pubgm/$section'
+      preLoaderRoute: typeof MidasbuyBuyPubgmSectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midasbuy_/$countryCode_/buy_/pubgm_/$section': {
+      id: '/midasbuy_/$countryCode_/buy_/pubgm_/$section'
+      path: '/midasbuy/$countryCode/buy/pubgm/$section'
+      fullPath: '/midasbuy/$countryCode/buy/pubgm/$section'
+      preLoaderRoute: typeof MidasbuyCountryCodeBuyPubgmSectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutMidasbuyRoute: AboutMidasbuyRoute,
+  AdminRoute: AdminRoute,
+  AuthRoute: AuthRoute,
+  BgmiRoute: BgmiRoute,
+  BlogsRoute: BlogsRoute,
+  CarPurchaseRoute: CarPurchaseRoute,
+  CareersRoute: CareersRoute,
+  ContactUsRoute: ContactUsRoute,
+  CookiePolicyRoute: CookiePolicyRoute,
+  CopyrightNoticeRoute: CopyrightNoticeRoute,
+  CountriesRoute: CountriesRoute,
+  CouponsRoute: CouponsRoute,
+  CustomerReviewsRoute: CustomerReviewsRoute,
+  DashboardRoute: DashboardRoute,
+  EventsRoute: EventsRoute,
+  FaqsRoute: FaqsRoute,
+  FreeFireRoute: FreeFireRoute,
+  GamingShopRoute: GamingShopRoute,
+  HelpCenterRoute: HelpCenterRoute,
+  HonorOfKingsRoute: HonorOfKingsRoute,
+  IpDetectorRoute: IpDetectorRoute,
+  MyFeedbacksRoute: MyFeedbacksRoute,
+  NotificationsRoute: NotificationsRoute,
+  OrderCancelledRoute: OrderCancelledRoute,
+  OrderCenterRoute: OrderCenterRoute,
+  PartnersRoute: PartnersRoute,
+  PaymentCanceledRoute: PaymentCanceledRoute,
+  PaymentIssuesRoute: PaymentIssuesRoute,
+  PlayerIdRoute: PlayerIdRoute,
+  PressRoute: PressRoute,
+  PricingRoute: PricingRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  ProfileRoute: ProfileRoute,
+  PubgAccountsRoute: PubgAccountsRoute,
+  PubgMobileRoute: PubgMobileRoute,
+  PurchaseHistoryRoute: PurchaseHistoryRoute,
+  RedeemRoute: RedeemRoute,
+  RefundPolicyRoute: RefundPolicyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  RobloxRoute: RobloxRoute,
+  SecurityRoute: SecurityRoute,
+  TermsOfServiceRoute: TermsOfServiceRoute,
+  ThankYouRoute: ThankYouRoute,
+  ThankyouRoute: ThankyouRoute,
+  TrackOrdersRoute: TrackOrdersRoute,
+  ValorantRoute: ValorantRoute,
+  LegacyPaymentSuccessRoute: LegacyPaymentSuccessRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  CheckoutIdRoute: CheckoutIdRoute,
+  MidasbuyCountryCodeRoute: MidasbuyCountryCodeRoute,
+  PayCardRoute: PayCardRoute,
+  PayEasypaisaRoute: PayEasypaisaRoute,
+  PayJazzcashRoute: PayJazzcashRoute,
+  PaymentFailedRoute: PaymentFailedRoute,
+  PaymentPayproReturnRoute: PaymentPayproReturnRoute,
+  PaymentSuccessRoute: PaymentSuccessRoute,
+  PurchaseIdRoute: PurchaseIdRoute,
+  ShopVideosRoute: ShopVideosRoute,
+  BlogCountryCodeSlugRoute: BlogCountryCodeSlugRoute,
+  CheckoutFreeFireIdRoute: CheckoutFreeFireIdRoute,
+  HonorOfKingsPurchaseIdRoute: HonorOfKingsPurchaseIdRoute,
+  MidasbuyBuyFreefireRoute: MidasbuyBuyFreefireRoute,
+  MidasbuyBuyPubgmRoute: MidasbuyBuyPubgmRoute,
+  PubgAccountsCheckoutIdRoute: PubgAccountsCheckoutIdRoute,
+  PurchaseFreeFireIdRoute: PurchaseFreeFireIdRoute,
+  RobloxCheckoutIdRoute: RobloxCheckoutIdRoute,
+  RobloxPurchaseIdRoute: RobloxPurchaseIdRoute,
+  ValorantCheckoutIdRoute: ValorantCheckoutIdRoute,
+  ValorantPurchaseIdRoute: ValorantPurchaseIdRoute,
+  ApiAuthCallbackGoogleRoute: ApiAuthCallbackGoogleRoute,
+  MidasbuyCountryCodeBuyBgmiRoute: MidasbuyCountryCodeBuyBgmiRoute,
+  MidasbuyCountryCodeBuyCarRoute: MidasbuyCountryCodeBuyCarRoute,
+  MidasbuyCountryCodeBuyFreefireRoute: MidasbuyCountryCodeBuyFreefireRoute,
+  MidasbuyCountryCodeBuyHonorofkingsRoute:
+    MidasbuyCountryCodeBuyHonorofkingsRoute,
+  MidasbuyCountryCodeBuyPubgmRoute: MidasbuyCountryCodeBuyPubgmRoute,
+  MidasbuyCountryCodeBuyRobloxRoute: MidasbuyCountryCodeBuyRobloxRoute,
+  MidasbuyCountryCodeBuyValorantRoute: MidasbuyCountryCodeBuyValorantRoute,
+  MidasbuyCountryCodeGameArenabreakoutRoute:
+    MidasbuyCountryCodeGameArenabreakoutRoute,
+  MidasbuyCountryCodeGameDeltaforceRoute:
+    MidasbuyCountryCodeGameDeltaforceRoute,
+  MidasbuyCountryCodeGameDragonheirRoute:
+    MidasbuyCountryCodeGameDragonheirRoute,
+  MidasbuyCountryCodeGameHonorofkingsRoute:
+    MidasbuyCountryCodeGameHonorofkingsRoute,
+  MidasbuyCountryCodeGameLudoRoute: MidasbuyCountryCodeGameLudoRoute,
+  MidasbuyCountryCodeGameNbaRoute: MidasbuyCountryCodeGameNbaRoute,
+  MidasbuyCountryCodeGameUndawnRoute: MidasbuyCountryCodeGameUndawnRoute,
+  MidasbuyBuyPubgmSectionRoute: MidasbuyBuyPubgmSectionRoute,
+  MidasbuyCountryCodeBuyPubgmSectionRoute:
+    MidasbuyCountryCodeBuyPubgmSectionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
