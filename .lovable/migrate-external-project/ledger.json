@@ -4,93 +4,94 @@
     {
       "capability": "code",
       "source": "github",
-      "outcome": "preserve",
-      "status": "blocked",
-      "next_action": "Await user permission for required Vite-to-TanStack adaptation; source inspected safely"
+      "outcome": "deliver_source_only",
+      "status": "verified",
+      "next_action": "Delivered 1143 unchanged source files as ZIP; .env excluded; not installed in preview."
     },
     {
       "capability": "schema",
       "source": "github",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Provision Cloud and apply inspected schema"
+      "status": "not_authorized",
+      "next_action": "Do not migrate or enable services; user declined required changes."
     },
     {
       "capability": "records",
       "source": "github",
       "outcome": "migrate",
-      "status": "blocked",
-      "next_action": "User must supply CSV/JSON exports"
+      "status": "not_authorized",
+      "next_action": "Do not migrate or enable services; user declined required changes."
     },
     {
       "capability": "auth identities",
       "source": "github",
       "outcome": "migrate",
-      "status": "blocked",
-      "next_action": "User export and first-login verification required"
+      "status": "not_authorized",
+      "next_action": "Do not migrate or enable services; user declined required changes."
     },
     {
       "capability": "authorization",
       "source": "github",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Inspect and retain access rules"
+      "status": "not_authorized",
+      "next_action": "Do not migrate or enable services; user declined required changes."
     },
     {
       "capability": "uploaded file bytes",
       "source": "github",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Repository media available; external storage exports missing"
+      "status": "not_authorized",
+      "next_action": "Do not migrate or enable services; user declined required changes."
     },
     {
       "capability": "external providers",
       "source": "github",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Credentials required for payment/email/AI/WhatsApp"
+      "status": "not_authorized",
+      "next_action": "Do not migrate or enable services; user declined required changes."
     },
     {
       "capability": "public endpoints",
       "source": "github",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Retain source functions; deployment pending"
+      "status": "not_authorized",
+      "next_action": "Do not migrate or enable services; user declined required changes."
     },
     {
       "capability": "callbacks and webhooks",
       "source": "github",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Provider cutover after deployment"
+      "status": "not_authorized",
+      "next_action": "Do not migrate or enable services; user declined required changes."
     },
     {
       "capability": "schedules",
       "source": "github",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Inspect cron dependencies"
+      "status": "not_authorized",
+      "next_action": "Do not migrate or enable services; user declined required changes."
     },
     {
       "capability": "secrets",
       "source": "github",
       "outcome": "exclude from source copy",
-      "status": "pending",
-      "next_action": "Secure configuration required"
+      "status": "not_authorized",
+      "next_action": "Do not migrate or enable services; user declined required changes."
     },
     {
       "capability": "cutover",
       "source": "github",
       "outcome": "pending",
-      "status": "blocked",
-      "next_action": "Published URL and provider configuration required"
+      "status": "not_authorized",
+      "next_action": "Do not migrate or enable services; user declined required changes."
     },
     {
       "capability": "verification",
       "source": "github",
-      "outcome": "verify",
-      "status": "pending",
-      "next_action": "Preview and source parity checks"
+      "outcome": "archive_integrity",
+      "status": "verified",
+      "next_action": "ZIP integrity and byte-for-byte source comparison passed; runtime not tested."
     }
-  ]
+  ],
+  "decision": "User declined all source/framework changes; deliver unchanged source archive only, excluding .env."
 }
