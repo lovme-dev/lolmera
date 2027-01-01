@@ -1237,6 +1237,35 @@ REVOKE EXECUTE ON FUNCTION public.delete_old_pending_failed_orders() FROM PUBLIC
 GRANT EXECUTE ON FUNCTION public.delete_old_pending_failed_orders() TO service_role;
 REVOKE EXECUTE ON FUNCTION public.handle_new_user_role() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.handle_new_user_role() TO service_role;
+CREATE OR REPLACE FUNCTION public.prevent_customer_order_tampering()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  -- Allow service_role or admin user to update anything
+  IF (current_setting('role', true) = 'service_role') OR (auth.uid() IS NOT NULL AND public.has_role(auth.uid(), 'admin')) THEN
+    RETURN NEW;
+  END IF;
+
+  -- Block status change to 'completed', 'paid', or 'succeeded' by non-admin customers
+  IF NEW.status IS DISTINCT FROM OLD.status AND lower(NEW.status) IN ('completed', 'paid', 'succeeded', 'processing') THEN
+    RAISE EXCEPTION 'Only payment gateways and admins can mark orders as completed or processing';
+  END IF;
+
+  -- Block changing price, package_id, transaction_id, pkr_amount, exchange_rate, or product details
+  IF NEW.price IS DISTINCT FROM OLD.price 
+     OR NEW.package_id IS DISTINCT FROM OLD.package_id 
+     OR NEW.pkr_amount IS DISTINCT FROM OLD.pkr_amount 
+     OR NEW.exchange_rate IS DISTINCT FROM OLD.exchange_rate 
+     OR NEW.transaction_id IS DISTINCT FROM OLD.transaction_id THEN
+    RAISE EXCEPTION 'Order pricing and package details cannot be modified by customer';
+  END IF;
+
+  RETURN NEW;
+END;
+$$;
 REVOKE EXECUTE ON FUNCTION public.prevent_customer_order_tampering() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.prevent_customer_order_tampering() TO service_role;
 REVOKE EXECUTE ON FUNCTION public.grant_role_by_email(text, public.app_role) FROM PUBLIC, anon;
