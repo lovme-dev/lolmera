@@ -1,4 +1,4 @@
-import { Link as RouterLink, useRouter, useRouterState, useParams as routerParams } from '@tanstack/react-router';
+import { Link as RouterLink, useRouter, useRouterState } from '@tanstack/react-router';
 import { useCallback, useEffect, useMemo, type AnchorHTMLAttributes, type ReactNode } from 'react';
 
 type Destination = string | { pathname?: string; search?: string; hash?: string; state?: unknown };
@@ -14,10 +14,11 @@ export function useNavigate() {
 }
 export function useLocation() {
   const location = useRouterState({ select: s => s.location });
-  return useMemo(() => ({ pathname: location.pathname, search: location.searchStr, hash: location.hash, state: location.state, key: location.state.__TSR_key ?? '' }), [location]);
+  return useMemo(() => ({ pathname: location.pathname, search: location.searchStr, hash: location.hash, state: location.state as Record<string, any>, key: location.state.__TSR_key ?? '' }), [location]);
 }
 export function useParams<T extends Record<string, string | undefined> = Record<string, string | undefined>>() {
-  return routerParams({ strict: false }) as T;
+  const params = useRouterState({ select: state => state.matches.reduce((params, match) => ({ ...params, ...match.params }), {} as Record<string, string>) });
+  return params as T;
 }
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { to: Destination; replace?: boolean; state?: unknown; children?: ReactNode };
 export function Link({ to, replace, state, children, ...props }: LinkProps) {

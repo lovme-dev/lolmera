@@ -242,11 +242,11 @@ const Index = ({ onLogout, overrideCountry, linkQuery, gameBrand = 'PUBG', disab
   const initialCache = readBannerCache();
 
   // Banners state - loaded from database (with cache for instant paint)
-  const [mobileBanner, setMobileBanner] = useState<string | null>(initialCache?.mobileBanner ?? null);
+  const [mobileBanner, setMobileBanner] = useState<string | null>(initialCache?.mobileBanner ?? '/__l5e/assets-v1/a0d6e78e-a187-47dc-a897-a5c52991fce4/pubg-mobile-banner-new2.jpeg');
   const [mobileBannerStyle, setMobileBannerStyle] = useState<{ x: number; y: number; zoom: number }>(initialCache?.mobileBannerStyle ?? { x: 0, y: 0, zoom: 100 });
-  const [desktopBanner, setDesktopBanner] = useState<string | null>(initialCache?.desktopBanner ?? null);
+  const [desktopBanner, setDesktopBanner] = useState<string | null>(initialCache?.desktopBanner ?? '/__l5e/assets-v1/c5bcd9a1-cda3-49b1-b8c3-63c00f95bbc9/pubg-desktop-banner-new.jpeg');
   const [desktopBannerStyle, setDesktopBannerStyle] = useState<{ x: number; y: number; zoom: number }>(initialCache?.desktopBannerStyle ?? { x: 0, y: 0, zoom: 100 });
-  const [charactersImage, setCharactersImage] = useState<string | null>(initialCache?.charactersImage ?? null);
+  const [charactersImage, setCharactersImage] = useState<string | null>(initialCache?.charactersImage ?? '/__l5e/assets-v1/973cbdb9-fcf6-4497-86d3-af580a2bd441/pubg-characters-banner.png');
   const [charactersStyle, setCharactersStyle] = useState<{ x: number; y: number; zoom: number }>(initialCache?.charactersStyle ?? { x: 0, y: 0, zoom: 100 });
   const [bannersLoaded, setBannersLoaded] = useState(!!initialCache);
   

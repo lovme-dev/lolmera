@@ -80,6 +80,7 @@ import { Route as RobloxCheckoutIdRouteImport } from './routes/roblox_.checkout_
 import { Route as RobloxPurchaseIdRouteImport } from './routes/roblox_.purchase_.$id'
 import { Route as ValorantCheckoutIdRouteImport } from './routes/valorant_.checkout_.$id'
 import { Route as ValorantPurchaseIdRouteImport } from './routes/valorant_.purchase_.$id'
+import { Route as ApiPublicFunctionsNameRouteImport } from './routes/api/public/functions/$name'
 import { Route as ApiAuthCallbackGoogleRouteImport } from './routes/api_.auth_.callback_.google'
 import { Route as MidasbuyCountryCodeBuyBgmiRouteImport } from './routes/midasbuy_.$countryCode_.buy_.bgmi'
 import { Route as MidasbuyCountryCodeBuyCarRouteImport } from './routes/midasbuy_.$countryCode_.buy_.car'
@@ -453,6 +454,11 @@ const ValorantPurchaseIdRoute = ValorantPurchaseIdRouteImport.update({
   path: '/valorant/purchase/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFunctionsNameRoute = ApiPublicFunctionsNameRouteImport.update({
+  id: '/api/public/functions/$name',
+  path: '/api/public/functions/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthCallbackGoogleRoute = ApiAuthCallbackGoogleRouteImport.update({
   id: '/api_/auth_/callback_/google',
   path: '/api/auth/callback/google',
@@ -626,6 +632,7 @@ export interface FileRoutesByFullPath {
   '/roblox/purchase/$id': typeof RobloxPurchaseIdRoute
   '/valorant/checkout/$id': typeof ValorantCheckoutIdRoute
   '/valorant/purchase/$id': typeof ValorantPurchaseIdRoute
+  '/api/public/functions/$name': typeof ApiPublicFunctionsNameRoute
   '/api/auth/callback/google': typeof ApiAuthCallbackGoogleRoute
   '/midasbuy/$countryCode/buy/bgmi': typeof MidasbuyCountryCodeBuyBgmiRoute
   '/midasbuy/$countryCode/buy/car': typeof MidasbuyCountryCodeBuyCarRoute
@@ -716,6 +723,7 @@ export interface FileRoutesByTo {
   '/roblox/purchase/$id': typeof RobloxPurchaseIdRoute
   '/valorant/checkout/$id': typeof ValorantCheckoutIdRoute
   '/valorant/purchase/$id': typeof ValorantPurchaseIdRoute
+  '/api/public/functions/$name': typeof ApiPublicFunctionsNameRoute
   '/api/auth/callback/google': typeof ApiAuthCallbackGoogleRoute
   '/midasbuy/$countryCode/buy/bgmi': typeof MidasbuyCountryCodeBuyBgmiRoute
   '/midasbuy/$countryCode/buy/car': typeof MidasbuyCountryCodeBuyCarRoute
@@ -807,6 +815,7 @@ export interface FileRoutesById {
   '/roblox_/purchase_/$id': typeof RobloxPurchaseIdRoute
   '/valorant_/checkout_/$id': typeof ValorantCheckoutIdRoute
   '/valorant_/purchase_/$id': typeof ValorantPurchaseIdRoute
+  '/api/public/functions/$name': typeof ApiPublicFunctionsNameRoute
   '/api_/auth_/callback_/google': typeof ApiAuthCallbackGoogleRoute
   '/midasbuy_/$countryCode_/buy_/bgmi': typeof MidasbuyCountryCodeBuyBgmiRoute
   '/midasbuy_/$countryCode_/buy_/car': typeof MidasbuyCountryCodeBuyCarRoute
@@ -899,6 +908,7 @@ export interface FileRouteTypes {
     | '/roblox/purchase/$id'
     | '/valorant/checkout/$id'
     | '/valorant/purchase/$id'
+    | '/api/public/functions/$name'
     | '/api/auth/callback/google'
     | '/midasbuy/$countryCode/buy/bgmi'
     | '/midasbuy/$countryCode/buy/car'
@@ -989,6 +999,7 @@ export interface FileRouteTypes {
     | '/roblox/purchase/$id'
     | '/valorant/checkout/$id'
     | '/valorant/purchase/$id'
+    | '/api/public/functions/$name'
     | '/api/auth/callback/google'
     | '/midasbuy/$countryCode/buy/bgmi'
     | '/midasbuy/$countryCode/buy/car'
@@ -1079,6 +1090,7 @@ export interface FileRouteTypes {
     | '/roblox_/purchase_/$id'
     | '/valorant_/checkout_/$id'
     | '/valorant_/purchase_/$id'
+    | '/api/public/functions/$name'
     | '/api_/auth_/callback_/google'
     | '/midasbuy_/$countryCode_/buy_/bgmi'
     | '/midasbuy_/$countryCode_/buy_/car'
@@ -1170,6 +1182,7 @@ export interface RootRouteChildren {
   RobloxPurchaseIdRoute: typeof RobloxPurchaseIdRoute
   ValorantCheckoutIdRoute: typeof ValorantCheckoutIdRoute
   ValorantPurchaseIdRoute: typeof ValorantPurchaseIdRoute
+  ApiPublicFunctionsNameRoute: typeof ApiPublicFunctionsNameRoute
   ApiAuthCallbackGoogleRoute: typeof ApiAuthCallbackGoogleRoute
   MidasbuyCountryCodeBuyBgmiRoute: typeof MidasbuyCountryCodeBuyBgmiRoute
   MidasbuyCountryCodeBuyCarRoute: typeof MidasbuyCountryCodeBuyCarRoute
@@ -1688,6 +1701,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ValorantPurchaseIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/functions/$name': {
+      id: '/api/public/functions/$name'
+      path: '/api/public/functions/$name'
+      fullPath: '/api/public/functions/$name'
+      preLoaderRoute: typeof ApiPublicFunctionsNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api_/auth_/callback_/google': {
       id: '/api_/auth_/callback_/google'
       path: '/api/auth/callback/google'
@@ -1882,6 +1902,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobloxPurchaseIdRoute: RobloxPurchaseIdRoute,
   ValorantCheckoutIdRoute: ValorantCheckoutIdRoute,
   ValorantPurchaseIdRoute: ValorantPurchaseIdRoute,
+  ApiPublicFunctionsNameRoute: ApiPublicFunctionsNameRoute,
   ApiAuthCallbackGoogleRoute: ApiAuthCallbackGoogleRoute,
   MidasbuyCountryCodeBuyBgmiRoute: MidasbuyCountryCodeBuyBgmiRoute,
   MidasbuyCountryCodeBuyCarRoute: MidasbuyCountryCodeBuyCarRoute,

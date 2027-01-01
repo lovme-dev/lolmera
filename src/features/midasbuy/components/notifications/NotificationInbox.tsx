@@ -76,7 +76,7 @@ export function NotificationInbox() {
       });
     } else {
       // Filter out any null notifications (in case of orphaned records)
-      const validNotifications = (data || []).filter(n => n.notification !== null) as UserNotification[];
+      const validNotifications = (data || []).filter(n => n.notification !== null) as unknown as UserNotification[];
       setNotifications(validNotifications);
     }
     setLoading(false);

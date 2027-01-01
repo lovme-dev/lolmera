@@ -192,7 +192,7 @@ export function useOrderNotifications() {
           setNewOrderCount(prev => prev + 1);
 
           // Fetch profile for this order
-          let profile = null;
+          let profile: any = null;
           if (newOrder.user_id) {
             const { data: profileData } = await supabase
               .from('profiles')
@@ -205,7 +205,7 @@ export function useOrderNotifications() {
           }
 
           // Fetch package for this order
-          let ucPackage = null;
+          let ucPackage: any = null;
           if (newOrder.package_id) {
             const { data: packageData } = await supabase
               .from('uc_packages')

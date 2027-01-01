@@ -65,13 +65,13 @@ const RobuxPackageGrid = ({ packages, selectedCountry, linkQuery }: RobuxPackage
     // Convert to UCPackage format for MidasCheckoutModal
     const ucPackage: UCPackage = {
       id: pkg.id,
-      image: pkg.image,
+      image: pkg.image ?? '',
       baseAmount: pkg.baseAmount,
       bonusAmount: pkg.bonusAmount,
-      bonusPercent: pkg.bonusPercent,
+      bonusPercent: pkg.bonusPercent ?? '',
       price: pkg.price,
       originalPrice: pkg.originalPrice,
-      discount: pkg.discount
+      discount: pkg.discount ?? ''
     };
     setSelectedPackage(ucPackage);
     setShowCheckoutModal(true);

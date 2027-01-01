@@ -233,8 +233,8 @@ export default function RefundStatusPage({ onLogout }: RefundStatusPageProps) {
     
     try {
       // Try searching by Order ID first (uuid format), then by transaction_id
-      let order = null;
-      let error = null;
+      let order: any = null;
+      let error: any = null;
       
       // Check if it looks like a UUID (Order ID from Admin Panel)
       const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(trimmedId);

@@ -180,7 +180,7 @@ const CreditCardPaymentPage: React.FC = () => {
       try {
         // Load order info
         const savedOrderInfo = localStorage.getItem('credit_card_order_info');
-        let parsedOrderInfo = null;
+        let parsedOrderInfo: any = null;
         if (savedOrderInfo) {
           parsedOrderInfo = JSON.parse(savedOrderInfo);
         }

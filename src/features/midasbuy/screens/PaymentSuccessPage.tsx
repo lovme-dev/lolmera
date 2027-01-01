@@ -64,7 +64,7 @@ const PaymentSuccessPage = ({ onLogout }: PaymentSuccessPageProps) => {
         }
 
         // Try to find the order by transaction_id (basket_id)
-        let order = null;
+        let order: any = null;
         if (basketId) {
           const { data: orderData, error: orderError } = await supabase
             .from('orders')

@@ -1,8 +1,8 @@
 import { supabase as managedClient } from '@/integrations/supabase/client';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Database } from '@/features/midasbuy/models/database';
 
-const client = managedClient as unknown as SupabaseClient<Database>;
+// Source screens include dynamic table names; retain their original untyped query convention.
+const client = managedClient as unknown as SupabaseClient<any>;
 // Keep source call sites intact while invoking the migrated same-origin handlers.
 const functions = {
   async invoke<T = any>(name: string, options?: { body?: any; headers?: Record<string, string>; method?: string }) {
@@ -21,4 +21,4 @@ const functions = {
 };
 export const supabase = new Proxy(client, {
   get(target, key) { return key === 'functions' ? functions : Reflect.get(target, key, target); },
-}) as SupabaseClient<Database>;
+}) as SupabaseClient<any>;

@@ -316,7 +316,7 @@ export default function PubgAccountsPage() {
                           setPlayingVideo(account.id);
                           // Prefetch video for faster loading
                           const video = document.createElement('video');
-                          video.src = account.video_url;
+                          video.src = account.video_url ?? '';
                           video.preload = 'metadata';
                         }}
                       >

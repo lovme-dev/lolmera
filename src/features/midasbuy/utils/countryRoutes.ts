@@ -128,7 +128,7 @@ const getCountryName = (countryCode: string): string => {
 
 // Generate sitemap entries for all country-specific pages
 export const generateCountrySitemapEntries = () => {
-  const entries = [];
+  const entries: Array<{ loc: string; lastmod: string; changefreq: string; priority: number; title: string; description: string }> = [];
   
   // PUBG Mobile pages for all countries with proper titles
   const pubgUrls = generatePubgUrls();

@@ -216,7 +216,7 @@ const ShopTabContent = ({ onTabChange }: ShopTabContentProps) => {
               <AutoScrollableRow 
                 ref={row1Ref}
                 games={popularGames.slice(0, 6)}
-                onGameClick={handleGameClick}
+                onGameClick={(game) => handleGameClick(popularGames.find(item => item.id === game.id)!)}
                 autoScrollSpeed={20}
                 onScroll={handleRow1Scroll}
               />
@@ -224,7 +224,7 @@ const ShopTabContent = ({ onTabChange }: ShopTabContentProps) => {
               <AutoScrollableRow 
                 ref={row2Ref}
                 games={popularGames.slice(6, 12)}
-                onGameClick={handleGameClick}
+                onGameClick={(game) => handleGameClick(popularGames.find(item => item.id === game.id)!)}
                 autoScrollSpeed={25}
                 onScroll={handleRow2Scroll}
               />

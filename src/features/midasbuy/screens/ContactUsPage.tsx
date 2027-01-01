@@ -26,18 +26,8 @@ const ContactUsPage = ({ onLogout }: ContactUsPageProps) => {
     setIsSubmitting(true);
 
     try {
-      // Save inquiry to database
-      const { error: dbError } = await supabase.from("customer_inquiries").insert({
-        name: name.trim(),
-        email: email.trim(),
-        subject: subject.trim(),
-        message: message.trim(),
-      });
-
-      if (dbError) {
-        console.error("Error saving inquiry:", dbError);
-        throw dbError;
-      }
+      const { error: dbError } = await supabase.functions.invoke('send-contact-email', { body: { name: name.trim(), email: email.trim(), subject: subject.trim(), message: message.trim() } });
+      if (dbError) throw dbError;
 
       toast({
         title: "Message Sent Successfully",
