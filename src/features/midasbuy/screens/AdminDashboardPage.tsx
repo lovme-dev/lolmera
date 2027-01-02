@@ -33,7 +33,7 @@ import { useToast } from '@/lib/source-toast';
 interface UCPackage { id: string; name: string; uc_amount: number; price: number; discount_percentage?: number; popular?: boolean; created_at?: string; }
 interface SiteAsset { id: string; asset_key: string; url: string; }
 interface PaymentCredential { id: string; name: string; method: string; value: string; }
-interface ContentBlock { id: string; content_key: string; title: string | null; content: string | null; }
+interface ContentBlock { id: string; page_name: string; content_key: string; title: string | null; content: string | null; }
 // SiteBanner interface removed - now handled by PUBGBannersManagement component
 
 export default function AdminDashboardPage() {
@@ -134,65 +134,70 @@ export default function AdminDashboardPage() {
     }
   };
 
-  // Site Assets - DISABLED (table doesn't exist yet)
+  // Original management forms backed by the imported Cloud tables.
   const [assets, setAssets] = useState<SiteAsset[]>([]);
   const [assetKey, setAssetKey] = useState('');
   const [assetFile, setAssetFile] = useState<File | null>(null);
-
-  // useEffect(() => {
-  //   const load = async () => {
-  //     const { data } = await supabase.from('site_assets').select('*').order('updated_at', { ascending: false });
-  //     setAssets(data || []);
-  //   };
-  //   load();
-  // }, []);
-
-  const uploadAsset = async () => {
-    toast({ variant: 'destructive', title: 'Feature disabled', description: 'Site assets table needs to be created first' });
-  };
-
-  // Payment Credentials - DISABLED (table doesn't exist yet)
   const [creds, setCreds] = useState<PaymentCredential[]>([]);
   const [newCred, setNewCred] = useState({ name: '', method: '', value: '' });
-
-  // useEffect(() => {
-  //   const load = async () => {
-  //     const { data, error } = await supabase.from('payment_credentials').select('*').order('created_at', { ascending: true });
-  //     if (!error) setCreds(data || []);
-  //   };
-  //   load();
-  // }, []);
-
+  const [blocks, setBlocks] = useState<ContentBlock[]>([]);
+  const [newBlock, setNewBlock] = useState({ page_name: 'home', content_key: '', title: '', content: '' });
+  const loadManagedContent = async () => {
+    const [assetResult, credentialResult, blockResult] = await Promise.all([
+      supabase.from('site_assets').select('id,asset_key,url,file_url').order('updated_at', { ascending: false }),
+      supabase.from('payment_credentials').select('id,name,method_key,account_number').order('created_at', { ascending: true }),
+      supabase.from('content_blocks').select('id,page_name,block_key,title,content').order('updated_at', { ascending: false }),
+    ]);
+    for (const result of [assetResult, credentialResult, blockResult]) {
+      if (result.error) toast({ variant: 'destructive', title: 'Load failed', description: result.error.message });
+    }
+    if (assetResult.data) setAssets(assetResult.data.map((r: any) => ({ id: r.id, asset_key: r.asset_key, url: r.url || r.file_url })));
+    if (credentialResult.data) setCreds(credentialResult.data.map((r: any) => ({ id: r.id, name: r.name, method: r.method_key, value: r.account_number || '' })));
+    if (blockResult.data) setBlocks(blockResult.data.map((r: any) => ({ id: r.id, page_name: r.page_name, content_key: r.block_key, title: r.title, content: r.content })));
+  };
+  useEffect(() => { void loadManagedContent(); }, []);
+  const finishManagedSave = async (error: any, title: string) => {
+    if (error) { toast({ variant: 'destructive', title: 'Save failed', description: error.message }); return false; }
+    toast({ title });
+    await loadManagedContent();
+    return true;
+  };
+  const uploadAsset = async () => {
+    if (!assetFile || !assetKey.trim()) return;
+    const path = `site-assets/${crypto.randomUUID()}.${assetFile.name.split('.').pop() || 'png'}`;
+    const { error: uploadError } = await supabase.storage.from('assets').upload(path, assetFile);
+    if (uploadError) { await finishManagedSave(uploadError, ''); return; }
+    const { data: { publicUrl } } = supabase.storage.from('assets').getPublicUrl(path);
+    const payload = { asset_key: assetKey.trim(), url: publicUrl, file_url: publicUrl, file_name: assetFile.name, mime_type: assetFile.type, size: assetFile.size };
+    const existing = assets.find(a => a.asset_key === assetKey.trim());
+    const { error } = existing ? await supabase.from('site_assets').update(payload).eq('id', existing.id) : await supabase.from('site_assets').insert(payload);
+    if (await finishManagedSave(error, 'Asset saved')) { setAssetKey(''); setAssetFile(null); }
+  };
   const saveCred = async (c: PaymentCredential) => {
-    toast({ variant: 'destructive', title: 'Feature disabled', description: 'Payment credentials table needs to be created first' });
+    const { error } = await supabase.from('payment_credentials').update({ name: c.name, method_key: c.method, account_number: c.value }).eq('id', c.id);
+    await finishManagedSave(error, 'Payment account saved');
   };
   const addCred = async () => {
-    toast({ variant: 'destructive', title: 'Feature disabled', description: 'Payment credentials table needs to be created first' });
+    if (!newCred.name.trim() || !newCred.method.trim()) return;
+    const { error } = await supabase.from('payment_credentials').insert({ name: newCred.name, method_key: newCred.method, account_number: newCred.value });
+    if (await finishManagedSave(error, 'Payment account added')) setNewCred({ name: '', method: '', value: '' });
   };
   const deleteCred = async (id: string) => {
-    toast({ variant: 'destructive', title: 'Feature disabled', description: 'Payment credentials table needs to be created first' });
+    const { error } = await supabase.from('payment_credentials').delete().eq('id', id);
+    await finishManagedSave(error, 'Payment account deleted');
   };
-
-  // Content Blocks - DISABLED (table doesn't exist yet)
-  const [blocks, setBlocks] = useState<ContentBlock[]>([]);
-  const [newBlock, setNewBlock] = useState({ content_key: '', title: '', content: '' });
-
-  // useEffect(() => {
-  //   const load = async () => {
-  //     const { data } = await supabase.from('content_blocks').select('*').order('updated_at', { ascending: false });
-  //     setBlocks(data || []);
-  //   };
-  //   load();
-  // }, []);
-
   const saveBlock = async (b: ContentBlock) => {
-    toast({ variant: 'destructive', title: 'Feature disabled', description: 'Content blocks table needs to be created first' });
+    const { error } = await supabase.from('content_blocks').update({ page_name: b.page_name.trim(), block_key: b.content_key, title: b.title, content: b.content }).eq('id', b.id);
+    await finishManagedSave(error, 'Content saved');
   };
   const addBlock = async () => {
-    toast({ variant: 'destructive', title: 'Feature disabled', description: 'Content blocks table needs to be created first' });
+    if (!newBlock.page_name.trim() || !newBlock.content_key.trim()) return;
+    const { error } = await supabase.from('content_blocks').insert({ page_name: newBlock.page_name.trim(), block_key: newBlock.content_key, title: newBlock.title, content: newBlock.content });
+    if (await finishManagedSave(error, 'Content added')) setNewBlock({ page_name: 'home', content_key: '', title: '', content: '' });
   };
   const deleteBlock = async (id: string) => {
-    toast({ variant: 'destructive', title: 'Feature disabled', description: 'Content blocks table needs to be created first' });
+    const { error } = await supabase.from('content_blocks').delete().eq('id', id);
+    await finishManagedSave(error, 'Content deleted');
   };
 
   // Admin management
@@ -947,6 +952,7 @@ export default function AdminDashboardPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead>Page</TableHead>
                   <TableHead>Key</TableHead>
                   <TableHead>Title</TableHead>
                   <TableHead>Content</TableHead>
@@ -956,6 +962,7 @@ export default function AdminDashboardPage() {
               <TableBody>
                 {blocks.map((b, idx) => (
                   <TableRow key={b.id}>
+                    <TableCell><Input aria-label="Page" value={b.page_name} onChange={(e)=> setBlocks(prev=>prev.map((x,i)=>i===idx?{...x,page_name:e.target.value}:x))} /></TableCell>
                     <TableCell>
                       <Input value={b.content_key} onChange={(e)=> setBlocks(prev=> prev.map((x,i)=> i===idx?{...x,content_key:e.target.value}:x))} />
                     </TableCell>
@@ -972,6 +979,7 @@ export default function AdminDashboardPage() {
                   </TableRow>
                 ))}
                 <TableRow>
+                  <TableCell><Input aria-label="New content page" placeholder="Page" value={newBlock.page_name} onChange={(e)=>setNewBlock(s=>({...s,page_name:e.target.value}))} /></TableCell>
                   <TableCell>
                     <Input placeholder="Key" value={newBlock.content_key} onChange={(e)=> setNewBlock(s=>({...s,content_key:e.target.value}))} />
                   </TableCell>

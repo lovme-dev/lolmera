@@ -97,6 +97,7 @@ import { Route as MidasbuyCountryCodeGameLudoRouteImport } from './routes/midasb
 import { Route as MidasbuyCountryCodeGameNbaRouteImport } from './routes/midasbuy_.$countryCode_.game_.nba'
 import { Route as MidasbuyCountryCodeGameUndawnRouteImport } from './routes/midasbuy_.$countryCode_.game_.undawn'
 import { Route as MidasbuyBuyPubgmSectionRouteImport } from './routes/midasbuy_.buy_.pubgm_.$section'
+import { Route as ApiPublicMediaBucketSplatRouteImport } from './routes/api/public/media/$bucket/$'
 import { Route as MidasbuyCountryCodeBuyPubgmSectionRouteImport } from './routes/midasbuy_.$countryCode_.buy_.pubgm_.$section'
 
 const IndexRoute = IndexRouteImport.update({
@@ -553,6 +554,12 @@ const MidasbuyBuyPubgmSectionRoute = MidasbuyBuyPubgmSectionRouteImport.update({
   path: '/midasbuy/buy/pubgm/$section',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMediaBucketSplatRoute =
+  ApiPublicMediaBucketSplatRouteImport.update({
+    id: '/api/public/media/$bucket/$',
+    path: '/api/public/media/$bucket/$',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const MidasbuyCountryCodeBuyPubgmSectionRoute =
   MidasbuyCountryCodeBuyPubgmSectionRouteImport.update({
     id: '/midasbuy_/$countryCode_/buy_/pubgm_/$section',
@@ -649,6 +656,7 @@ export interface FileRoutesByFullPath {
   '/midasbuy/$countryCode/game/nba': typeof MidasbuyCountryCodeGameNbaRoute
   '/midasbuy/$countryCode/game/undawn': typeof MidasbuyCountryCodeGameUndawnRoute
   '/midasbuy/buy/pubgm/$section': typeof MidasbuyBuyPubgmSectionRoute
+  '/api/public/media/$bucket/$': typeof ApiPublicMediaBucketSplatRoute
   '/midasbuy/$countryCode/buy/pubgm/$section': typeof MidasbuyCountryCodeBuyPubgmSectionRoute
 }
 export interface FileRoutesByTo {
@@ -740,6 +748,7 @@ export interface FileRoutesByTo {
   '/midasbuy/$countryCode/game/nba': typeof MidasbuyCountryCodeGameNbaRoute
   '/midasbuy/$countryCode/game/undawn': typeof MidasbuyCountryCodeGameUndawnRoute
   '/midasbuy/buy/pubgm/$section': typeof MidasbuyBuyPubgmSectionRoute
+  '/api/public/media/$bucket/$': typeof ApiPublicMediaBucketSplatRoute
   '/midasbuy/$countryCode/buy/pubgm/$section': typeof MidasbuyCountryCodeBuyPubgmSectionRoute
 }
 export interface FileRoutesById {
@@ -832,6 +841,7 @@ export interface FileRoutesById {
   '/midasbuy_/$countryCode_/game_/nba': typeof MidasbuyCountryCodeGameNbaRoute
   '/midasbuy_/$countryCode_/game_/undawn': typeof MidasbuyCountryCodeGameUndawnRoute
   '/midasbuy_/buy_/pubgm_/$section': typeof MidasbuyBuyPubgmSectionRoute
+  '/api/public/media/$bucket/$': typeof ApiPublicMediaBucketSplatRoute
   '/midasbuy_/$countryCode_/buy_/pubgm_/$section': typeof MidasbuyCountryCodeBuyPubgmSectionRoute
 }
 export interface FileRouteTypes {
@@ -925,6 +935,7 @@ export interface FileRouteTypes {
     | '/midasbuy/$countryCode/game/nba'
     | '/midasbuy/$countryCode/game/undawn'
     | '/midasbuy/buy/pubgm/$section'
+    | '/api/public/media/$bucket/$'
     | '/midasbuy/$countryCode/buy/pubgm/$section'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1016,6 +1027,7 @@ export interface FileRouteTypes {
     | '/midasbuy/$countryCode/game/nba'
     | '/midasbuy/$countryCode/game/undawn'
     | '/midasbuy/buy/pubgm/$section'
+    | '/api/public/media/$bucket/$'
     | '/midasbuy/$countryCode/buy/pubgm/$section'
   id:
     | '__root__'
@@ -1107,6 +1119,7 @@ export interface FileRouteTypes {
     | '/midasbuy_/$countryCode_/game_/nba'
     | '/midasbuy_/$countryCode_/game_/undawn'
     | '/midasbuy_/buy_/pubgm_/$section'
+    | '/api/public/media/$bucket/$'
     | '/midasbuy_/$countryCode_/buy_/pubgm_/$section'
   fileRoutesById: FileRoutesById
 }
@@ -1199,6 +1212,7 @@ export interface RootRouteChildren {
   MidasbuyCountryCodeGameNbaRoute: typeof MidasbuyCountryCodeGameNbaRoute
   MidasbuyCountryCodeGameUndawnRoute: typeof MidasbuyCountryCodeGameUndawnRoute
   MidasbuyBuyPubgmSectionRoute: typeof MidasbuyBuyPubgmSectionRoute
+  ApiPublicMediaBucketSplatRoute: typeof ApiPublicMediaBucketSplatRoute
   MidasbuyCountryCodeBuyPubgmSectionRoute: typeof MidasbuyCountryCodeBuyPubgmSectionRoute
 }
 
@@ -1820,6 +1834,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MidasbuyBuyPubgmSectionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/media/$bucket/$': {
+      id: '/api/public/media/$bucket/$'
+      path: '/api/public/media/$bucket/$'
+      fullPath: '/api/public/media/$bucket/$'
+      preLoaderRoute: typeof ApiPublicMediaBucketSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/midasbuy_/$countryCode_/buy_/pubgm_/$section': {
       id: '/midasbuy_/$countryCode_/buy_/pubgm_/$section'
       path: '/midasbuy/$countryCode/buy/pubgm/$section'
@@ -1924,6 +1945,7 @@ const rootRouteChildren: RootRouteChildren = {
   MidasbuyCountryCodeGameNbaRoute: MidasbuyCountryCodeGameNbaRoute,
   MidasbuyCountryCodeGameUndawnRoute: MidasbuyCountryCodeGameUndawnRoute,
   MidasbuyBuyPubgmSectionRoute: MidasbuyBuyPubgmSectionRoute,
+  ApiPublicMediaBucketSplatRoute: ApiPublicMediaBucketSplatRoute,
   MidasbuyCountryCodeBuyPubgmSectionRoute:
     MidasbuyCountryCodeBuyPubgmSectionRoute,
 }

@@ -47,7 +47,7 @@ export default function PUBGBannersManagement() {
       .from('site_banners')
       .select('*')
       .eq('page_name', 'PUBG UC')
-      .order('display_order', { ascending: true });
+      .order('updated_at', { ascending: false }).order('id', { ascending: false });
 
     if (error) {
       console.error('Error fetching banners:', error);
@@ -105,10 +105,7 @@ export default function PUBGBannersManagement() {
       return;
     }
 
-    // Delete old image if exists
-    if (existingBanner?.image_url) {
-      await deleteOldImage(existingBanner.image_url);
-    }
+    // Keep old media until the replacement row has been saved successfully.
     
     if (existingBanner) {
       // Update existing banner
@@ -372,7 +369,7 @@ export default function PUBGBannersManagement() {
           const Icon = bannerType.icon;
           
           return (
-            <Card key={bannerType.key} className="bg-card">
+            <Card key={bannerType.key} data-testid={`banner-${bannerType.key}`} className="bg-card">
               <CardHeader>
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">

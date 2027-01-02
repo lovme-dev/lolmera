@@ -47,7 +47,7 @@ export default function BGMIBannersManagement() {
       .from('site_banners')
       .select('*')
       .eq('page_name', 'BGMI')
-      .order('display_order', { ascending: true });
+      .order('updated_at', { ascending: false }).order('id', { ascending: false });
 
     if (error) {
       console.error('Error fetching banners:', error);

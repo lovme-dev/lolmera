@@ -1,3 +1,4 @@
+import { selectUploadedBanners } from '@/features/midasbuy/utils/uploadedBanners';
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import bgmiLogoAsset from "@/features/midasbuy/assets/bgmi-logo.jpeg.asset.json";
@@ -230,34 +231,16 @@ const Index = ({ onLogout, overrideCountry, linkQuery, gameBrand = 'PUBG', disab
     }));
   };
   
-  // Banner cache key based on gameBrand — enables instant hydration from localStorage
-  const bannerCacheKey = `bannerCache_${gameBrand}`;
-  const readBannerCache = (): any => {
-    if (typeof window === 'undefined') return null;
-    try {
-      const raw = localStorage.getItem(bannerCacheKey);
-      return raw ? JSON.parse(raw) : null;
-    } catch { return null; }
-  };
-  const initialCache = readBannerCache();
+  // No browser cache or bundled fallbacks: only current active admin uploads.
+  const [mobileBanner, setMobileBanner] = useState<string | null>(null);
+  const [mobileBannerStyle, setMobileBannerStyle] = useState({ x: 0, y: 0, zoom: 100 });
+  const [desktopBanner, setDesktopBanner] = useState<string | null>(null);
+  const [desktopBannerStyle, setDesktopBannerStyle] = useState({ x: 0, y: 0, zoom: 100 });
+  const [charactersImage, setCharactersImage] = useState<string | null>(null);
+  const [charactersStyle, setCharactersStyle] = useState({ x: 0, y: 0, zoom: 100 });
+  const [bannersLoaded, setBannersLoaded] = useState(false);
+  const [lightEffect, setLightEffect] = useState({ enabled: true, intensity: 45, color: '#003C78', spread: 70 });
 
-  // Banners state - loaded from database (with cache for instant paint)
-  const [mobileBanner, setMobileBanner] = useState<string | null>(initialCache?.mobileBanner ?? '/__l5e/assets-v1/a0d6e78e-a187-47dc-a897-a5c52991fce4/pubg-mobile-banner-new2.jpeg');
-  const [mobileBannerStyle, setMobileBannerStyle] = useState<{ x: number; y: number; zoom: number }>(initialCache?.mobileBannerStyle ?? { x: 0, y: 0, zoom: 100 });
-  const [desktopBanner, setDesktopBanner] = useState<string | null>(initialCache?.desktopBanner ?? '/__l5e/assets-v1/c5bcd9a1-cda3-49b1-b8c3-63c00f95bbc9/pubg-desktop-banner-new.jpeg');
-  const [desktopBannerStyle, setDesktopBannerStyle] = useState<{ x: number; y: number; zoom: number }>(initialCache?.desktopBannerStyle ?? { x: 0, y: 0, zoom: 100 });
-  const [charactersImage, setCharactersImage] = useState<string | null>(initialCache?.charactersImage ?? '/__l5e/assets-v1/973cbdb9-fcf6-4497-86d3-af580a2bd441/pubg-characters-banner.png');
-  const [charactersStyle, setCharactersStyle] = useState<{ x: number; y: number; zoom: number }>(initialCache?.charactersStyle ?? { x: 0, y: 0, zoom: 100 });
-  const [bannersLoaded, setBannersLoaded] = useState(!!initialCache);
-  
-  // Light effect state for banner
-  const [lightEffect, setLightEffect] = useState<{
-    enabled: boolean;
-    intensity: number;
-    color: string;
-    spread: number;
-  }>(initialCache?.lightEffect ?? { enabled: true, intensity: 45, color: '#003C78', spread: 70 });
-  
   // Use the new page meta hook
   const { metaData: adminPageMeta } = usePageMeta('home');
 
@@ -267,115 +250,37 @@ const Index = ({ onLogout, overrideCountry, linkQuery, gameBrand = 'PUBG', disab
   const bannerKeyPrefix = 'pubg_uc';
   const brandDisplayName = gameBrand === 'BGMI' ? 'BGMI MOBILE' : 'PUBG MOBILE';
 
-  // Fetch banners from database with realtime updates
+  // Doorbell events refetch the active set, including deletes and deactivations.
   useEffect(() => {
+    let cancelled = false;
+    let sequence = 0;
     const fetchBanners = async () => {
-      const { data, error } = await supabase
-        .from('site_banners')
-        .select('*')
-        .eq('page_name', bannerPageName)
-        .eq('is_active', true);
-      
-      if (error) {
-        console.error('Error fetching banners:', error);
-      } else if (data && data.length > 0) {
-        updateBannersFromData(data);
-      }
+      const run = ++sequence;
+      const { data, error } = await supabase.from('site_banners').select('*')
+        .eq('page_name', bannerPageName).eq('is_active', true)
+        .order('updated_at', { ascending: false }).order('id', { ascending: false });
+      if (cancelled || run !== sequence) return;
+      if (error) { console.error('Error fetching banners:', error); return; }
+      const selected = selectUploadedBanners(data || []);
+      setMobileBanner(selected.mobile?.image_url || null);
+      setDesktopBanner(selected.desktop?.image_url || null);
+      setCharactersImage(selected.characters?.image_url || null);
+      const style = (row: any) => ({ x: Number(row?.position_x || 0), y: Number(row?.position_y || 0), zoom: Number(row?.zoom_level || 100) });
+      setMobileBannerStyle(style(selected.mobile));
+      setDesktopBannerStyle(style(selected.desktop));
+      setCharactersStyle(style(selected.characters));
+      setLightEffect({ enabled: selected.mobile?.light_enabled ?? true, intensity: Number(selected.mobile?.light_intensity ?? 45), color: selected.mobile?.light_color || '#003C78', spread: Number(selected.mobile?.light_spread ?? 70) });
       setBannersLoaded(true);
     };
-    
-    const updateBannersFromData = (data: any[]) => {
-      // Find mobile, desktop banners and characters image - use dynamic key prefix
-      const mobileKey = 'pubg_uc_mobile';
-      const desktopKey = 'pubg_uc_desktop';
-      const charactersKey = 'pubg_uc_characters';
-      
-      const mobileBannerData = data.find((b: any) => b.banner_key === mobileKey);
-      const desktopBannerData = data.find((b: any) => b.banner_key === desktopKey);
-      const charactersData = data.find((b: any) => b.banner_key === charactersKey);
-      
-      const cachePayload: any = {};
+    void fetchBanners();
+    const channel = supabase.channel(`banner-updates-${bannerPageName}-${Math.random().toString(36).slice(2)}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'site_banners' }, () => { void fetchBanners(); })
+      .subscribe(status => { if (status === 'SUBSCRIBED') void fetchBanners(); });
+    const refresh = () => { void fetchBanners(); };
+    window.addEventListener('focus', refresh);
+    return () => { cancelled = true; window.removeEventListener('focus', refresh); supabase.removeChannel(channel); };
+  }, [bannerPageName]);
 
-      if (mobileBannerData?.image_url) {
-        setMobileBanner(mobileBannerData.image_url);
-        const mbs = {
-          x: mobileBannerData.position_x || 0,
-          y: mobileBannerData.position_y || 0,
-          zoom: mobileBannerData.zoom_level || 100
-        };
-        setMobileBannerStyle(mbs);
-        const le = {
-          enabled: mobileBannerData.light_enabled ?? true,
-          intensity: mobileBannerData.light_intensity ?? 45,
-          color: mobileBannerData.light_color || '#003C78',
-          spread: mobileBannerData.light_spread ?? 70
-        };
-        setLightEffect(le);
-        cachePayload.mobileBanner = mobileBannerData.image_url;
-        cachePayload.mobileBannerStyle = mbs;
-        cachePayload.lightEffect = le;
-      }
-      if (desktopBannerData?.image_url) {
-        setDesktopBanner(desktopBannerData.image_url);
-        const dbs = {
-          x: desktopBannerData.position_x || 0,
-          y: desktopBannerData.position_y || 0,
-          zoom: desktopBannerData.zoom_level || 100
-        };
-        setDesktopBannerStyle(dbs);
-        cachePayload.desktopBanner = desktopBannerData.image_url;
-        cachePayload.desktopBannerStyle = dbs;
-      }
-      if (charactersData?.image_url) {
-        setCharactersImage(charactersData.image_url);
-        const cs = {
-          x: charactersData.position_x || 0,
-          y: charactersData.position_y || 0,
-          zoom: charactersData.zoom_level || 100
-        };
-        setCharactersStyle(cs);
-        cachePayload.charactersImage = charactersData.image_url;
-        cachePayload.charactersStyle = cs;
-      }
-
-      try {
-        localStorage.setItem(bannerCacheKey, JSON.stringify(cachePayload));
-      } catch {}
-    };
-    
-    fetchBanners();
-    
-    // Subscribe to realtime updates for live position/zoom changes
-    const channel = supabase
-      .channel(`banner-updates-${bannerPageName}`)
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'site_banners',
-          filter: `page_name=eq.${bannerPageName}`
-        },
-        async () => {
-          // Refetch all banners when any change happens
-          const { data } = await supabase
-            .from('site_banners')
-            .select('*')
-            .eq('page_name', bannerPageName)
-            .eq('is_active', true);
-          
-          if (data && data.length > 0) {
-            updateBannersFromData(data);
-          }
-        }
-      )
-      .subscribe();
-    
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, []);
-  
   useEffect(() => {
     const imagesToPreload = [
       '/__l5e/assets-v1/c202bf8a-1eae-4587-9192-6608bab705b2/139a3a0d-82c6-4a5f-b365-f5d25aa75dee.png',

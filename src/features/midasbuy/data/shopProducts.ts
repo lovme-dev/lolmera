@@ -230,10 +230,10 @@ export const staticShopImages: Record<string, string> = shopProducts.reduce(
 let liveShopProducts: ShopProduct[] | null = null;
 
 export const setLiveShopProducts = (list: ShopProduct[]) => {
-  liveShopProducts = list.length ? list : null;
+  liveShopProducts = list;
 };
 
-export const getShopProductList = (): ShopProduct[] => liveShopProducts ?? shopProducts;
+export const getShopProductList = (): ShopProduct[] => liveShopProducts ?? [];
 
 /** Unit label shown next to the product (Royal Pass / Prime / Pack) */
 export const getShopProductLabel = (product: ShopProduct): string => {

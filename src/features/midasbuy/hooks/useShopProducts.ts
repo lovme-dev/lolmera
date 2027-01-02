@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/source-cloud";
 import {
-  shopProducts as fallbackShopProducts,
-  staticShopImages,
   setLiveShopProducts,
   type ShopProduct,
 } from "@/features/midasbuy/data/shopProducts";
@@ -32,7 +30,7 @@ export const mapRowToShopProduct = (row: ShopProductRow): ShopProduct => ({
   pricePrefix: row.price_prefix || undefined,
   // Admin-uploaded image always wins; bundled asset is only a fallback for
   // products that have never been given a custom image.
-  image: row.image_url || staticShopImages[row.id] || "",
+  image: row.image_url || "",
   category: row.category,
   discount: row.discount || undefined,
   badge: row.badge || undefined,
@@ -44,7 +42,7 @@ export const mapRowToShopProduct = (row: ShopProductRow): ShopProduct => ({
  * in real time, falling back to the bundled catalog only until the first load.
  */
 export const useShopProducts = () => {
-  const [products, setProducts] = useState<ShopProduct[]>(fallbackShopProducts);
+  const [products, setProducts] = useState<ShopProduct[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -55,7 +53,7 @@ export const useShopProducts = () => {
         .from("shop_products")
         .select("*")
         .eq("is_active", true)
-        .order("sort_order", { ascending: true });
+        .order("sort_order", { ascending: true }).order("id", { ascending: true });
 
       if (cancelled) return;
       if (!error && data) {
@@ -69,13 +67,13 @@ export const useShopProducts = () => {
     load();
 
     const channel = supabase
-      .channel("shop-products-live")
+      .channel(`shop-products-live-${Math.random().toString(36).slice(2)}`)
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "shop_products" },
         () => load()
       )
-      .subscribe();
+      .subscribe(status => { if (status === "SUBSCRIBED") void load(); });
 
     return () => {
       cancelled = true;

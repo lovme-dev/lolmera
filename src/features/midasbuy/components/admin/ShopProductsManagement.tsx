@@ -48,7 +48,7 @@ const emptyForm: ShopProductRow = {
   is_active: true,
 };
 
-const previewImage = (row: ShopProductRow) => row.image_url || staticShopImages[row.id] || '';
+const previewImage = (row: ShopProductRow) => row.image_url || '';
 
 export default function ShopProductsManagement() {
   const { toast } = useToast();
@@ -292,8 +292,9 @@ export default function ShopProductsManagement() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="col-span-2">
-                <Label>Product ID (code)</Label>
+                <Label htmlFor="shop-code">Product ID (code)</Label>
                 <Input
+                  id="shop-code"
                   value={form.id}
                   disabled={!isNew}
                   placeholder="a19-elite-pass-50"
@@ -301,20 +302,22 @@ export default function ShopProductsManagement() {
                 />
               </div>
               <div className="col-span-2">
-                <Label>Full Name</Label>
-                <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                <Label htmlFor="shop-name">Full Name</Label>
+                <Input id="shop-name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
               </div>
               <div className="col-span-2">
-                <Label>Short Title (orders / email)</Label>
+                <Label htmlFor="shop-title">Short Title (orders / email)</Label>
                 <Input
+                  id="shop-title"
                   value={form.short_title}
                   onChange={(e) => setForm({ ...form, short_title: e.target.value })}
                 />
               </div>
               <div>
-                <Label>Price (PKR)</Label>
+                <Label htmlFor="shop-price">Price (PKR)</Label>
                 <Input
                   type="number"
+                  id="shop-price"
                   value={form.price}
                   onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
                 />

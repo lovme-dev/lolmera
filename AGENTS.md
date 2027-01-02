@@ -33,3 +33,7 @@ use the editor.
 - Keep the original GitHub storefront under `src/features/midasbuy`, with TanStack file routes and narrowly scoped compatibility adapters, so source design and behavior remain recognizable without a second router.
 - Use the platform-managed Cloud client and retain the imported data model separately; never copy old runtime credentials or reconnect app writes to the source backend.
 - Preserve source palette and layout through Tailwind v4 tokens; typecheck the imported legacy code with its optional-property and index-access conventions to avoid wholesale rewrites.
+
+## External hosting
+- Vercel uses Nitro SSR and the shared Lovable Cloud; imported asset paths and privileged API requests proxy to the published Lovable app, because external hosting has no managed service key.
+- Only publishable Cloud configuration belongs in deployment/public-cloud.json; never put private keys in deployment config.
